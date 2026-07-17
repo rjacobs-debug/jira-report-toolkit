@@ -1,0 +1,37 @@
+JIRA REPORT TOOLKIT — QUICK RUN
+===============================
+
+cd "/Users/rjacobs/Desktop/Cursor Projects/jira-report-toolkit"
+
+
+NEW REPORT
+----------
+  ./run leadership --init my-report
+  # edit:  new queries/my-report.queries
+  ./run leadership my-report
+
+
+EVERY PERIOD (existing file)
+----------------------------
+  # edit dates in:  new queries/my-report.queries
+  ./run leadership my-report
+
+
+OPEN RESULTS
+------------
+  open outputs/leadership-*/leadership-dashboard.html
+  open outputs/leadership-*/leadership-report.docx
+
+
+REBUILD HTML ONLY
+-----------------
+  ./run leadership --rebuild-html leadership-06-15-25-06-15-26
+
+  Loop report (Legacy Loop Issues):
+  ./run leadership --rebuild-html Legacy-Loop-06-26-25-06-26-26
+  open "outputs/Legacy-Loop-06-26-25-06-26-26/Legacy Loop Issues25-26.html"
+
+
+FULL INSTRUCTIONS
+-----------------
+  new queries/HOW-TO-RUN-A-NEW-REPORT.txt

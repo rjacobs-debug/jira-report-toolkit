@@ -1,0 +1,108 @@
+# Leadership report — add your JQL below, then run:
+#   ./run leadership FILENAME.queries
+#
+# Instructions: new queries/HOW-TO-RUN-A-NEW-REPORT.txt
+
+title: Support Brief 
+period: 05.01.26 - 06.18.26
+
+--- Channel: Phone ---
+project = MSO AND issuetype = Issue AND "Contact Method" = Phone AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Channel: Hello Inbox ---
+project = MSO AND issuetype = "Client Submission" AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Channel: Monitoring Alerts ---
+project = MSO AND issuetype = Issue AND "Customer Request Type" = "Monitoring Alert (MSO)" AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- T2 Escalations ---
+project = MSO AND issuetype = Issue AND "Customer Request Type" = "T2 Escalation (MSO)"  AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Issue Tickets ---
+project = MSO AND issuetype in ("Client Submission", Issue) AND "Issue Category" = Issue AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Change Requests ---
+project = MSO AND issuetype in ("Client Submission", "Digital Media Configuration", "Inpatient Configuration", "Interface Configuration", Issue) AND "Issue Category" = Request AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Locked Staff Accounts ---
+project = "11000" AND issuetype = "IT Help" AND status = Closed AND AssignedTeam ~ MSOSupportT2 AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Severity Level 1 & 2 ---
+project = MSO AND issuetype in ("Client Submission", Issue) AND status in (Closed, "In Progress", "Waiting for customer", "On Hold", "Waiting for Release", New, "Response Received", "Waiting for Go Live") AND "Issue Category" = Issue AND Severity in ("S1 - Critical", "S2 - High") AND created >= 2026-05-01 AND created <= 2026-05-18
+
+--- Ascension (ASVHQ) ---
+project = "10801" AND Account = "ASVHQ [ASVHQ]: Ascension Health St. Vincent Indiana HQ (Indianapolis, IN) [ASVHQ]" AND created >= 2025-05-01 AND created <= 2026-06-18
+
+--- BayCare Health System (BAY-E) ---
+project = MSO AND Account in ("BAY-EX [BAY-EX]:  (, ) [BAY-EX]", "BJC [BAY-E]: St. Joseph's Children's Hospital (Tampa, FL) [BJC]", "BJM [BAY-E]: St. Joseph's Hospital (Tampa, FL) [BJM]", "BJN [BAY-E]: St. Joseph's North (Lutz, FL) [BJN]", "BJS [BAY-E]: St. Joseph's Hospital-South (Riverview, FL) [BJS]", "BJW [BAY-E]: St. Joseph's Women's Hospital (Tampa, FL) [BJW]", "BRMC [BAY-E]: Bartow Regional Medical Center (Bartow, FL) [BRMC]", "BWC [BAY-E]: Baycare Hospital Wesley Chapel (Wesley Chapel, FL) [BWC]", "BWH [BAY-E]: Winter Haven Hospital (Winter Haven, FL) [BWH]", "BWW [BAY-E]: Winter Haven Women's (Winter Haven, FL) [BWW]", "MEC [BAY-E]: Mease Countryside Hospital (Safety Harbor, FL) [MEC]", "MED [BAY-E]: Mease Dunedin Hospital (Dunedin, FL) [MED]", "MPL [BAY-E]: Morton Plant Hospital (Clearwater, FL) [MPL]", "MPN [BAY-E]: Morton Plant North Bay Hospital (New Port Richey, FL) [MPN]", "SAN [BAY-E]: St. Anthony's Hospital (St. Petersburg, FL) [SAN]", "SFB [BAY-E]: South Florida Baptist Hospital (Plant City, FL) [SFB]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- BayState Health System, Inc HQ (BSH-E) ---
+project = MSO AND Account in ("BSH-E [BSH-E]:  (, ) [BSH-E]", "BSHCH [BSH-E]: Baystate Children's Hospital (Springfield, MA) [BSHCH]", "BSHFM [BSH-E]: Baystate Franklin Medical Center (Greenfield, MA) [BSHFM]", "BSHHQ [BSHHQ]: Baystate Health System, Inc HQ (Springfield, MA) [BSHHQ]", "BSHMC [BSH-E]: Baystate Medical Center (Springfield, MA) [BSHMC]", "BSHNO [BSH-E]: Baystate Noble Hospital (Westfield, MA) [BSHNO]", "BSHWM [BSH-E]: Baystate Wing Hospital (Palmer, MA) [BSHWM]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Carilion Roanoke Memorial Hospital (CARO) ---
+project = MSO AND Account = "CARO [CARO]: Carilion Roanoke Memorial Hospital (Roanoke, VA) [CARO]" AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- Children's Hospital Colorado (CHCO) ---
+project = MSO AND Account in ("CHCCS [CHCO]: Children's Hospital Colorado- Colorado Springs (Colorado Springs, CO) [CHCCS]", "CHCO [CHCO]: Children's Hospital Colorado- Aurora (Aurora, CO) [CHCO]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Franciscan Missionaries of Our Lady Health System HQ (OLA, OL0, OLAC) ---
+project = MSO AND Account in ("OLA [OLA]: Our Lady of Lake Regional Medical Center (Baton Rouge, LA) [OLA]", "OLAC [OLA]: Our Lady of the Lake Regional Medical Center Children (Baton Rouge, LA) [OLAC]", "OLO [OLA]: Our Lady of Lourdes Regional Medical Center (LAFAYETTE, LA) [OLO]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Kaiser Foundation Hospitals HQ (KPNC-E) ---
+project = MSO AND Account in ("KOAK [KPNC-E]: Kaiser Permanente - Oakland Medical Center (Oakland, CA) [KOAK]", "KPNCTEST [KPNCTEST]: Kaiser Permanente North Test Server (, ) [KPNCTEST]", "KPSR [KPNC-E]: Kaiser Permanente Sacramento Roseville Medical Center (Roseville, CA) [KPSR]", "KRED [KPNC-E]: Kaiser Permanente - Redwood City Medical Center (Redwood City, CA) [KRED]", "KSLE [KPNC-E]: Kaiser Permanente - San Leandro Medical Center (San Leandro, CA) [KSLE]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- Kaiser Foundation Hospitals HQ (KPSC-E) ---
+project = MSO AND Account in ("KBP [KPSC-E]: Kaiser Permanente - Baldwin Park Medical Center (Baldwin Park, CA) [KBP]", "KPC [KPSC-E]: Kaiser Permanente - Panorama City Medical Center (Panorama City, CA) [KPC]", "KPDM [KPSC-E]: Kaiser Permanente - Downey Medical Center (Downey, CA) [KPDM]", "KPSCTEST [KPSCTEST]: Kaiser Permanente South Test Server (, ) [KPSCTEST]", "KSD [KPSC-E]: Kaiser Permanente San Diego Central Hospital (San Diego, CA) [KSD]", "KSMA [KPSC-E]: Kaiser Permanente San Marcos Hospital (San Marcos, CA) [KSMA]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- LifeBridge Health HQ (LBH-E) ---
+project = MSO AND Account in ("CAR [LBH-E]: Carroll Hospital Center (Westminster, MD) [CAR]", "LBH-E [LBH-E]:  (, ) [LBH-E]", "LBHBL [LBHBL]: LifeBridge Health BridgingLife Hospice (Westminster, MD) [LBHBL]", "LBHHQ [LBH-E]: LifeBridge Health HQ (Baltimore, MD) [LBHHQ]", "LBHLH [LBH-E]: Levindale Hebrew Geriatric Center & Hospital (Baltimore, MD) [LBHLH]", "LBHNH [LBH-E]: Northwest Hospital Center (Randallstown, MD) [LBHNH]", "LBHNH-BL [LBHNH-BL]: Northwest Hospital Bridging Life  Hospice (, ) [LBHNH-BL]", "LBHSH [LBH-E]: Sinai Hospital of Baltimore (Baltimore, MD) [LBHSH]", "LBHSH-BL [LBHSH-BL]: Sinai Hospital Bridging LIfe Hospice (, ) [LBHSH-BL]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- MemorialCare Medical Centers HQ (MCHQ) ---
+project = MSO AND Account in ("LBC [MEM-E]: Miller Children's & Women's Hospital Long Beach (Long Beach, CA) [LBC]", "LBM [MEM-E]: Long Beach Memorial (Long Beach, CA) [LBM]", "MCHQ [MCHQ]: MemorialCare Medical Centers HQ (Fountain Valley, CA) [MCHQ]", "OCM [MEM-E]: Orange Coast Memorial Medical Center (Fountain Valley, CA) [OCM]", "SMMC [MEM-E]: Saddleback Memorial Medical Center (Laguna Hills, CA) [SMMC]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- Nemours Childrens Health System (NCHS, DUP, NOR) ---
+project = MSO AND Account in ("DUP [DUP]: Nemours Children's Health - Delaware (Wilmington, DE) [DUP]", "NCHS [NCHS]: Nemours Childrens Health System (Jacksonville, FL) [NCHS]", "NOR [DUP]: Nemours Children's Hospital, Orlando (Orlando, FL) [NOR]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- NortheastGeorgia Health System HQ (NGHS, NGMHA, NGMBW, NGMBN, NGMLP) ---
+project = MSO AND Account in ("NGHS [NGHS]: Northeast Georgia Health System HQ (Gainesville, GA) [NGHS]", "NGMBN [NGHS]: Northeast Georgia Medical Center Braselton (Braselton, GA) [NGMBN]", "NGMBW [NGHS]: Northeast Georgia Medical Center Barrow (Winder, GA) [NGMBW]", "NGMGA [NGHS]: Northeast Georgia Medical Center Gainesville (Gainesville, GA) [NGMGA]", "NGMGS [NGHS]: Northeast Georgia Regional Medical Center Gainsville South (Gainesville, GA) [NGMGS]", "NGMHA [NGHS]: Northeast Georgia Habersham Medical Center (Demorest, GA) [NGMHA]", "NGMLP [NGHS]: Northeast Georgia Medical Center Lumpkin (Dahlonega, GA) [NGMLP]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- Premier Health HQ (CHIPHQ) ---
+project = MSO AND Account = "CHIPHQ [N/A]: Premier Health HQ (Moraine, OH) [CHIPHQ]" AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Sharp Healthcare HQ (SHRP-E) ---
+project = MSO AND Account in ("SHRP [SHRP-E]: Sharp Healthcare HQ (San Diego, CA) [SHRP]", "SHRP-E [SHRP-E]:  (, ) [SHRP-E]", "SPC [SHRP-E]: Sharp Coronado Hospital & Healthcare Center (Coronado, CA) [SPC]", "SPG [SHRP-E]: Sharp Grossmont Hospital (La Mesa, CA) [SPG]", "SPM [SHRP-E]: Sharp Memorial Hospital (San Diego, CA) [SPM]", "SPMB [SHRP-E]: Sharp Mary Birch Hospital for Women & Newborns (San Diego, CA) [SPMB]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- The University of Texas System HQ (UTSW)  ---
+project = MSO AND Account in ("CUH [UTSW]: UT Southwestern Medical Center - William P. Clements Jr. University Hospital (Dallas, TX) [CUH]", "UMO [UTSW]: UT Southwestern Medical Center - Moncrief Cancer Institute (Fort Worth, TX) [UMO]", "ZLH [UTSW]: UT Southwestern Medical Center - Zale Lipshy Campus (Dallas, TX) [ZLH]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- UCI Health (UCIVY, UCILW, UCILA, UCIMP, UCIPL) ---
+project = MSO AND Account in ("UCI [UCI]: UCI Health (Irvine, CA) [UCI]", "UCIFV [UCI]: UCI - Fountain Valley Regional Hospital & Medical Center (Fountain Valley, CA) [UCIFV]", "UCIFVY [UCI]: UCI Health - Fountain Valley (Fountain Valley, CA) [UCIFVY]", "UCILA [UCI]: UCI Health - Los Alamitos (Los Alamitos, CA) [UCILA]", "UCILW [UCI]: UCI Health - Lakewood (Lakewood, CA) [UCILW]", "UCIMC [UCI]: UCI Medical Center (FKA UC Irvine Medical Center) (Orange, CA) [UCIMC]", "UCIMP [UCI]: UCI Health - Orange (Orange, CA) [UCIMP]", "UCIPL [UCI]: UCI Health - Placentia Linda (Placentia, CA) [UCIPL]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- University of California San Francisco Medical Center (UCSF)  ---
+project = MSO AND Account = "UCSF [N/A]: University of California San Francisco Medical Center (San Francisco, CA) [UCSF]" AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- UMass Memorial Health Care HQ (UMMHC) ---
+project = MSO AND Account = "UMMHC [UMMHC]: UMass Memorial Health (Worcester, MA) [UMMHC]" AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- University Health System HQ- UHSA  ---
+project = MSO AND Account = "UHSA [UHSA]: University Hospital San Antonio (San Antonio, TX) [UHSA]" AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- University of Southern California University Hospital (USCK, USCN, USCV) ---
+project = MSO AND Account in ("USCK [USCK]: Keck Hospital of USC (Los Angeles, CA) [USCK]", "USCN [USCK]: USC Kenneth Norris Jr. Cancer Hospital (Los Angeles, CA) [USCN]", "USCV [USCV]: USC Verdugo Hills Hospital (Glendale, CA) [USCV]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+
+--- University of Tennessee Medical Center (UTMC, UTHH) ---
+project = MSO AND Account in ("UTHH [UTHH]: University of Tennessee Medical Center The Heart Hospital (KNOXVILLE, TN) [UTHH]", "UTMC [UTMC]: University of Tennessee Medical Center (Knoxville, TN) [UTMC]") AND created >= 2026-05-01 AND created <= 2026-06-18
+
+--- Vanderbilt University Medical Center  ---
+project = MSO AND Account in ("MCJR [MCJR]: Monroe Carell Jr. Children's Hospital at Vanderbilt (Nashville, TN) [MCJR]", "VUM [VUM]: Vanderbilt University Medical Center (Nashville, TN) [VUM]") AND created >= 2026-05-01 AND created <= 2026-06-18
+

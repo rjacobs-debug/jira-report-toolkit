@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+# Jira Leadership Report Toolkit
+#
+# Usage:
+#   ./run leadership --init my-report    # create new queries/my-report.queries
+#   ./run leadership my-report           # run report
+#
+# Setup (once):
+#   cp .env.example .env    # add JIRA_TOKEN
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT"
+
+if [[ ! -d .venv ]]; then
+  echo "Creating virtual environment..."
+  python3 -m venv .venv
+  .venv/bin/pip install -q -r requirements.txt
+fi
+
+PYTHON="$ROOT/.venv/bin/python"
+
+if [[ -f .env ]]; then
+  set -a
+  # shellcheck disable=SC1091
+  source .env
+  set +a
+fi
+
+needs_token=true
+if [[ "${1:-}" == "report" ]]; then
+  needs_token=false
+fi
+if [[ "${1:-}" == "brief" || "${1:-}" == "build" || "${1:-}" == "leadership" ]]; then
+  for arg in "$@"; do
+    if [[ "$arg" == "--offline" ]]; then
+      needs_token=false
+      break
+    fi
+  done
+  if [[ "${2:-}" == "--init" || "${2:-}" == "--rebuild-html" ]]; then
+    needs_token=false
+  fi
+fi
+for arg in "$@"; do
+  if [[ "$arg" == "--csv" ]]; then
+    needs_token=false
+    break
+  fi
+done
+
+if $needs_token && [[ -z "${JIRA_TOKEN:-}" ]]; then
+  echo "Missing JIRA_TOKEN."
+  echo ""
+  echo "  cp .env.example .env"
+  echo "  # edit .env and add your PAT"
+  echo ""
+  echo "Then run:"
+  echo "  ./run leadership my-report"
+  exit 1
+fi
+
+exec "$PYTHON" -m jira_report "$@"

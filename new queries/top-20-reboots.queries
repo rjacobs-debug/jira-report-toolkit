@@ -1,0 +1,109 @@
+# Copy this file to start a new report, then run:
+#   ./run leadership my-report.queries
+#
+# 
+
+title: Top 20 reboots Report
+period: 07.07.25 - 07.07.26
+
+
+--- TV Power Issues ---
+project = "10801" AND issuetype in ("Client Submission", Issue) AND "Product Name" = Inpatient AND created >= 2025-07-07 AND created <= 2026-07-07 AND text ~ "TV Power"
+
+
+--- TV Frozen Issues ---
+project = "10801" AND issuetype in ("Client Submission", Issue) AND "Product Name" = Inpatient AND created >= 2025-07-07 AND created <= 2026-07-07 AND text ~ "TV Frozen"
+
+
+--- No Signal ---
+project = "10801" AND issuetype in ("Client Submission", Issue) AND "Product Name" = Inpatient AND created >= 2025-07-07 AND created <= 2026-07-07 AND text ~ "No Signal"
+
+--- Reboot or Restart ---
+project = "10801" AND issuetype in ("Client Submission", Issue) AND "Product Name" = Inpatient AND created >= 2025-07-07 AND created <= 2026-07-07 AND text ~ "Restart" OR text ~ "Reboot"
+
+--- ACD ---
+project = MSO
+AND issuetype in ("Client Submission", Issue)
+AND Account = "ACD [ACD]: Johns Hopkins All Childrens Hospital (St. Petersburg, FL) [ACD]"
+AND "Product Name" = Inpatient
+AND created >= "2025-07-07"
+AND created <= "2026-07-07"
+AND (
+  text ~ "Reboot"
+  OR text ~ "Restart"
+  OR text ~ "Black_Screen"
+  OR text ~ "Frozen"
+  OR text ~ "TV_Unresponsive"
+  OR text ~ "TV_Power"
+)
+
+--- BPV ---
+project = MSO
+AND issuetype in ("Client Submission", Issue)
+AND Account = "BPV [BPV]: VISN 08 - Bay Pines (Bay Pines, FL) [BPV]"
+AND "Product Name" = Inpatient
+AND created >= "2025-07-07"
+AND created <= "2026-07-07"
+AND (
+  text ~ "Reboot"
+  OR text ~ "Restart"
+  OR text ~ "Black_Screen"
+  OR text ~ "Frozen"
+  OR text ~ "TV_Unresponsive"
+  OR text ~ "TV_Power"
+)
+
+--- BSWI ---
+project = MSO 
+AND issuetype in ("Client Submission", Issue) 
+AND Account = "BSWI [SWCSL]: Baylor Scott & White Medical Center - Irving (Irving, TX) [BSWI]"  
+AND "Product Name" = Inpatient
+AND created >= "2025-07-07"
+AND created <= "2026-07-07"
+AND (
+  text ~ "Reboot"
+  OR text ~ "Restart"
+  OR text ~ "Black_Screen"
+  OR text ~ "Frozen"
+  OR text ~ "TV_Unresponsive"
+  OR text ~ "TV_Power"
+)
+
+--- CLA ---
+project = MSO 
+AND issuetype in ("Client Submission", Issue) 
+AND Account = "CLA [CLA]: Children's Hospital Los Angeles (Los Angeles, CA) [CLA]"   
+AND "Product Name" = Inpatient 
+AND created >= "2025-07-07"
+AND created <= "2026-07-07"
+AND (
+  text ~ "Reboot"
+  OR text ~ "Restart"
+  OR text ~ "Black_Screen"
+  OR text ~ "Frozen"
+  OR text ~ "TV_Unresponsive"
+  OR text ~ "TV_Power"
+)
+
+--- KPSC-E---
+project = 10801
+AND issuetype in ("Client Submission", Issue)
+AND Account in (
+  "KBP [KPSC-E]: Kaiser Permanente - Baldwin Park Medical Center (Baldwin Park, CA) [KBP]",
+  "KPC [KPSC-E]: Kaiser Permanente - Panorama City Medical Center (Panorama City, CA) [KPC]",
+  "KPDM [KPSC-E]: Kaiser Permanente - Downey Medical Center (Downey, CA) [KPDM]",
+  "KPSCTEST [KPSCTEST]: Kaiser Permanente South Test Server (, ) [KPSCTEST]",
+  "KSD [KPSC-E]: Kaiser Permanente San Diego Central Hospital (San Diego, CA) [KSD]",
+  "KSMA [KPSC-E]: Kaiser Permanente San Marcos Hospital (San Marcos, CA) [KSMA]"
+)
+AND "Product Name" = Inpatient
+AND created >= "2025-07-07"
+AND created <= "2026-07-07"
+AND (
+  text ~ "Reboot"
+  OR text ~ "Restart"
+  OR text ~ "Black_Screen"
+  OR text ~ "Frozen"
+  OR text ~ "TV_Unresponsive"
+  OR text ~ "TV_Power"
+ )

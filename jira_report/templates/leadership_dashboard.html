@@ -1,0 +1,1492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>__TITLE__</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;0,9..40,800;1,9..40,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root {
+  --ink:#0c1222; --ink-soft:#1a2338; --sidebar:#111827;
+  --violet:#7c3aed; --violet-bright:#a78bfa; --cyan:#06b6d4; --cyan-dark:#0891b2;
+  --rose:#f43f5e; --amber:#f59e0b; --emerald:#10b981; --indigo:#4f46e5;
+  --slate:#334155; --muted:#64748b; --bg:#eef2ff; --card:#ffffff;
+  --border:#c7d2fe; --shadow:0 12px 40px rgba(79,70,229,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--bg);color:var(--slate);line-height:1.55}
+header{background:linear-gradient(125deg,#1e1b4b 0%,#4f46e5 45%,#7c3aed 100%);color:#fff;padding:1.5rem 2rem 1.25rem;box-shadow:0 4px 24px rgba(30,27,75,.35)}
+header h1{font-size:1.75rem;font-weight:800;letter-spacing:-.02em}
+header .period{font-size:1.05rem;opacity:.92;margin-top:.15rem;font-weight:600}
+header .meta{opacity:.7;font-size:.78rem;margin-top:.35rem}
+.filter-bar{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-top:1.1rem;padding:1rem 1.15rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:14px;backdrop-filter:blur(8px)}
+.filter-bar label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;opacity:.85;display:block;margin-bottom:.25rem}
+.filter-bar input[type=date]{padding:.45rem .65rem;border:2px solid rgba(255,255,255,.35);border-radius:8px;background:rgba(255,255,255,.95);color:var(--ink);font-family:inherit;font-size:.85rem}
+.btn{padding:.5rem 1rem;border:none;border-radius:8px;font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--cyan);color:var(--ink)}
+.btn-ghost{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.btn-sm{padding:.35rem .7rem;font-size:.75rem}
+.filter-status{font-size:.8rem;opacity:.9;margin-left:auto}
+.layout{display:flex;min-height:calc(100vh - 120px)}
+nav{width:220px;background:var(--sidebar);padding:1.25rem 0;position:sticky;top:0;height:100vh;overflow-y:auto;flex-shrink:0;border-right:3px solid var(--violet)}
+nav a{display:block;padding:.6rem 1.35rem;color:#cbd5e1;text-decoration:none;font-size:.84rem;border-left:4px solid transparent;transition:all .15s}
+nav a:hover,nav a.active{background:rgba(124,58,237,.25);border-left-color:var(--violet-bright);color:#fff;font-weight:700}
+main{flex:1;padding:1.5rem 2rem 3rem;max-width:1440px}
+section{margin-bottom:2.25rem;scroll-margin-top:1rem}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:1rem;padding-bottom:.55rem;border-bottom:3px solid var(--border)}
+.section-head h2{font-size:1.2rem;color:var(--ink);font-weight:800}
+.section-head p{font-size:.82rem;color:var(--muted)}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.9rem;margin-bottom:1.5rem}
+.kpi{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:1rem 1.1rem;cursor:pointer;transition:transform .15s,box-shadow .15s;border-top:4px solid var(--cyan);box-shadow:var(--shadow)}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 16px 48px rgba(79,70,229,.18)}
+.kpi.danger{border-top-color:var(--rose)}.kpi.warn{border-top-color:var(--amber)}.kpi.good{border-top-color:var(--emerald)}
+.kpi .val{font-size:1.85rem;font-weight:800;color:var(--ink);line-height:1.1;font-family:"JetBrains Mono",monospace}
+.kpi .lbl{font-size:.72rem;color:var(--muted);margin-top:.3rem;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.kpi .sub{font-size:.78rem;color:var(--muted);margin-top:.35rem}
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.insight-card{background:var(--card);border-radius:14px;padding:1.1rem 1.2rem;border:2px solid var(--border);cursor:pointer;transition:all .15s;position:relative;overflow:hidden}
+.insight-card::before{content:"";position:absolute;top:0;left:0;width:5px;height:100%;background:var(--indigo)}
+.insight-card.danger::before{background:var(--rose)}.insight-card.warn::before{background:var(--amber)}.insight-card.good::before{background:var(--emerald)}
+.insight-card:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.insight-card .q{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--violet);font-weight:700;margin-bottom:.35rem}
+.insight-card .a{font-size:1.05rem;font-weight:700;color:var(--ink);line-height:1.35}
+.insight-card .detail{font-size:.8rem;color:var(--muted);margin-top:.4rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.grid-3{display:grid;grid-template-columns:2fr 1fr;gap:1.25rem}
+@media(max-width:960px){.grid-2,.grid-3{grid-template-columns:1fr}nav{width:100%;height:auto;position:static;display:flex;overflow-x:auto;border-right:none;border-bottom:3px solid var(--violet)}}
+.panel{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:1.2rem;box-shadow:var(--shadow)}
+.panel h3{font-size:.92rem;color:var(--ink);margin-bottom:.9rem;font-weight:800}
+.chart-wrap{position:relative;height:270px}
+.chart-wrap.tall{height:340px}
+.summary-list{list-style:none}
+.summary-list li{padding:.6rem 0;border-bottom:1px solid var(--border);padding-left:1.1rem;position:relative;font-size:.92rem}
+.summary-list li::before{content:"";width:7px;height:7px;background:var(--violet);border-radius:50%;position:absolute;left:0;top:.95rem}
+.query-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1rem}
+.query-card{background:var(--card);border:2px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.query-card.disabled{opacity:.55}
+.query-card-head{padding:1rem 1.1rem;background:linear-gradient(90deg,#ede9fe,#e0e7ff);border-bottom:2px solid var(--border);display:flex;justify-content:space-between;align-items:start;gap:.5rem}
+.query-card-head h4{font-size:.9rem;color:var(--ink);font-weight:800;flex:1}
+.query-toggle{width:42px;height:24px;background:#cbd5e1;border-radius:12px;position:relative;cursor:pointer;flex-shrink:0;border:none}
+.query-toggle.on{background:var(--emerald)}
+.query-toggle::after{content:"";width:18px;height:18px;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.query-toggle.on::after{left:21px}
+.query-card-body{padding:1rem 1.1rem}
+.date-row{display:flex;gap:.5rem;align-items:end;margin-bottom:.75rem;flex-wrap:wrap}
+.date-row .field{flex:1;min-width:120px}
+.date-row label{font-size:.68rem;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:.2rem}
+.date-row input{width:100%;padding:.4rem .55rem;border:2px solid var(--border);border-radius:8px;font-size:.82rem}
+.query-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:.75rem 0}
+.q-stat{text-align:center;padding:.5rem;background:#f8fafc;border-radius:8px;border:1px solid var(--border)}
+.q-stat .n{font-family:"JetBrains Mono",monospace;font-size:1.15rem;font-weight:700;color:var(--indigo)}
+.q-stat .l{font-size:.65rem;color:var(--muted);text-transform:uppercase;font-weight:700}
+.jql-preview{font-size:.72rem;color:var(--muted);background:#f1f5f9;padding:.55rem;border-radius:8px;max-height:52px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.5rem}
+.query-actions{display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap}
+.client-table,.issue-table{width:100%;border-collapse:collapse;font-size:.82rem}
+.client-table th,.issue-table th{text-align:left;padding:.65rem .8rem;background:linear-gradient(90deg,#ede9fe,#e0e7ff);color:var(--ink);font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;border-bottom:2px solid var(--border);font-weight:800}
+.client-table td,.issue-table td{padding:.55rem .8rem;border-bottom:1px solid var(--border)}
+.client-table tr,.issue-table tr{cursor:pointer}
+.client-table tr:hover td,.issue-table tr:hover td{background:#eef2ff}
+.risk-high{color:var(--rose);font-weight:800}.risk-medium{color:var(--amber);font-weight:700}.risk-low{color:var(--emerald);font-weight:700}
+.bar-row{display:flex;align-items:center;gap:.65rem;margin-bottom:.45rem;cursor:pointer;padding:.4rem;border-radius:8px}
+.bar-row:hover{background:#eef2ff}
+.bar-label{width:170px;font-size:.8rem;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.bar-track{flex:1;height:22px;background:#e0e7ff;border-radius:6px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--violet));border-radius:6px}
+.bar-count{width:80px;text-align:right;font-size:.78rem;font-weight:700;font-family:"JetBrains Mono",monospace}
+.assessed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.6rem}
+.assessed-card{background:var(--card);border:2px solid var(--border);border-radius:11px;padding:.7rem .85rem;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s,background .15s;position:relative;overflow:hidden;min-height:0}
+.assessed-card::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:linear-gradient(180deg,var(--violet),var(--indigo));transition:width .15s,background .15s}
+.assessed-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:var(--violet-bright)}
+.assessed-card.selected,.insight-card.selected,.kpi.selected,.m-card.selected,.bar-row.selected,.client-table tr.selected,.query-detail-card.selected-query{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.25);background:#f5f3ff}
+.assessed-card.selected::before{width:6px;background:linear-gradient(180deg,var(--violet),var(--cyan))}
+.insight-card.selected::before{width:6px;background:var(--violet)}
+.client-table tr.selected td{background:#f5f3ff}
+.bar-row.selected{background:#f5f3ff}
+.assessed-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.45rem;margin-bottom:.25rem}
+.assessed-card-label{font-size:.8rem;font-weight:700;color:var(--ink);line-height:1.3;flex:1;min-width:0}
+.assessed-count{flex-shrink:0;font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;background:linear-gradient(135deg,#ede9fe,#e0e7ff);color:var(--indigo);padding:.15rem .4rem;border-radius:6px;border:1px solid var(--border);white-space:nowrap}
+.assessed-card-example{font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.35}
+.assessed-card-meta{font-size:.65rem;color:var(--violet);font-weight:700;margin-top:.2rem;text-transform:uppercase;letter-spacing:.03em}
+.assessed-expand{margin-top:.65rem;text-align:center}
+.assessed-expand-btn{padding:.4rem .95rem;border:2px solid var(--border);border-radius:20px;background:var(--card);cursor:pointer;font-size:.76rem;font-weight:700;color:var(--indigo);font-family:inherit;transition:background .15s,border-color .15s}
+.assessed-expand-btn:hover{background:#eef2ff;border-color:var(--violet)}
+.assessed-empty{font-size:.88rem;color:var(--muted);padding:.5rem 0}
+@media(max-width:640px){.assessed-grid{grid-template-columns:1fr}}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.filter-btn{padding:.4rem .9rem;border:2px solid var(--border);border-radius:20px;background:var(--card);cursor:pointer;font-size:.78rem;font-weight:600;transition:background .15s,border-color .15s,box-shadow .15s,color .15s}
+.filter-btn.active{background:var(--indigo);color:#fff;border-color:var(--indigo);box-shadow:0 0 0 3px rgba(79,70,229,.25);font-weight:700}
+.search-bar{width:100%;padding:.65rem 1rem;border:2px solid var(--border);border-radius:10px;font-size:.88rem;margin-bottom:.75rem}
+.badge{display:inline-block;padding:.15rem .5rem;border-radius:6px;font-size:.7rem;font-weight:700}
+.badge-high{background:#ffe4e6;color:#be123c}.badge-medium{background:#fef3c7;color:#b45309}
+.badge-low{background:#d1fae5;color:#047857}.badge-default{background:#e2e8f0;color:var(--muted)}
+.rec-card{background:var(--card);border:2px solid var(--border);border-left:5px solid var(--cyan);border-radius:10px;padding:1rem 1.15rem;margin-bottom:.7rem;box-shadow:var(--shadow)}
+.rec-card.high{border-left-color:var(--rose)}.rec-card h4{color:var(--ink);font-size:.92rem;margin-bottom:.3rem;font-weight:800}
+.rec-card p{font-size:.84rem;color:var(--muted)}
+.query-summary-list{display:flex;flex-direction:column;gap:.75rem}
+.query-summary{background:var(--card);border:2px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.query-summary[open]{border-color:var(--violet)}
+.query-summary>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem;background:linear-gradient(90deg,#ede9fe,#fff);font-weight:800;color:var(--ink)}
+.query-summary>summary::-webkit-details-marker{display:none}
+.query-summary>summary::after{content:'+';font-size:1.2rem;color:var(--violet);font-weight:700;flex-shrink:0}
+.query-summary[open]>summary::after{content:'−'}
+.query-summary>summary:hover{background:linear-gradient(90deg,#e0e7ff,#fff)}
+.qs-title{font-size:.92rem;flex:1}
+.qs-meta{font-size:.78rem;color:var(--muted);font-weight:700;font-family:"JetBrains Mono",monospace}
+.qs-body{padding:1rem 1.25rem 1.15rem;border-top:1px solid var(--border)}
+.qs-body p{font-size:.9rem;color:var(--slate);line-height:1.65;margin:0 0 .75rem}
+.qs-body p:last-child{margin-bottom:0}
+.qs-empty{font-size:.88rem;color:var(--muted);font-style:italic;padding:1rem 1.2rem}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(12,18,34,.65);z-index:1000;align-items:center;justify-content:center;padding:1.5rem;backdrop-filter:blur(4px)}
+.modal-overlay.open{display:flex}
+.modal{background:var(--card);border-radius:16px;max-width:820px;width:100%;max-height:90vh;overflow-y:auto;box-shadow:0 32px 80px rgba(0,0,0,.35);border:2px solid var(--border)}
+.modal-header{padding:1.15rem 1.4rem;border-bottom:2px solid var(--border);display:flex;justify-content:space-between;align-items:start;background:linear-gradient(90deg,#ede9fe,#fff)}
+.modal-header h3{color:var(--ink);font-size:1.05rem;flex:1;padding-right:1rem;font-weight:800}
+.modal-close{background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--muted)}
+.modal-body{padding:1.2rem 1.4rem}
+.detail-grid{display:grid;grid-template-columns:140px 1fr;gap:.45rem .9rem;font-size:.86rem;margin-bottom:1rem}
+.detail-grid dt{color:var(--muted);font-weight:700}.detail-grid dd{color:var(--slate)}
+.detail-block{margin-top:.9rem;padding:.9rem;background:#f8fafc;border-radius:10px;font-size:.86rem;white-space:pre-wrap;word-break:break-word;border:1px solid var(--border)}
+.detail-block h4{font-size:.72rem;text-transform:uppercase;color:var(--violet);margin-bottom:.45rem;font-weight:800}
+.metric-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.85rem}
+.m-card{background:var(--card);border:2px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;box-shadow:var(--shadow)}
+.m-card:hover{box-shadow:0 16px 40px rgba(79,70,229,.15)}
+.m-card .value{font-size:1.7rem;font-weight:800;color:var(--ink);font-family:"JetBrains Mono",monospace}
+.m-card .label{font-size:.78rem;color:var(--muted);font-weight:600}.m-card .delta{font-size:.8rem;font-weight:700;color:var(--emerald);margin-top:.2rem}
+.m-card .delta.negative{color:var(--rose)}
+.period-summary{padding:1rem 1.2rem;background:#f8fafc;border:2px solid var(--border);border-radius:12px;margin-bottom:1.25rem;font-size:.9rem;line-height:1.65;color:var(--slate)}
+.period-summary strong{color:var(--ink)}
+.period-summary .period-range{display:block;font-size:.78rem;color:var(--violet);font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.45rem}
+.query-select-panel{padding:1.25rem}
+.query-select-row{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.query-select-row label{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.query-select{width:100%;max-width:640px;padding:.6rem .75rem;border:2px solid var(--border);border-radius:10px;font-family:inherit;font-size:.88rem;font-weight:600;color:var(--ink);background:#fff;cursor:pointer}
+.query-select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.15)}
+.query-detail-card{background:#f8fafc;border:2px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;transition:border-color .15s,box-shadow .15s,background .15s}
+.query-select-wrap select:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(124,58,237,.25);outline:none}
+.query-detail-head{display:flex;justify-content:space-between;align-items:start;gap:1rem;margin-bottom:1rem;flex-wrap:wrap}
+.query-detail-head h4{font-size:1rem;color:var(--ink);font-weight:800;flex:1;line-height:1.35}
+.query-enable-row{display:flex;align-items:center;gap:.5rem;font-size:.84rem;color:var(--slate);font-weight:600}
+.query-enable-row input{width:18px;height:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITLE__</h1>
+  <div class="period">__PERIOD__</div>
+  <div class="meta" id="meta-line"></div>
+  <div class="filter-bar">
+    <div><label>Global from</label><input type="date" id="global-from"></div>
+    <div><label>Global to</label><input type="date" id="global-to"></div>
+    <button class="btn btn-primary" id="apply-dates">Apply filters</button>
+    <button class="btn btn-ghost" id="reset-dates">Reset all</button>
+    <span class="filter-status" id="filter-status"></span>
+  </div>
+</header>
+<div class="layout">
+<nav>
+  <a href="#overview" class="active">Overview</a>
+  <a href="#query-summaries">Query Summaries</a>
+  <a href="#products">Product Volume</a>
+  <a href="#insights">Leadership Insights</a>
+  <a href="#queries">Query Explorer</a>
+  <a href="#kpis">KPIs</a>
+  <a href="#clients">Clients / Queries</a>
+  <a href="#bed-ratios">Support Intensity</a>
+  <a href="#operations">Operations</a>
+  <a href="#themes">Common Issues</a>
+  <a href="#issues">Issue Explorer</a>
+  <a href="#recommendations">Recommendations</a>
+</nav>
+<main>
+  <section id="overview">
+    <div class="section-head"><h2>Executive Summary</h2><p>Key narrative for this reporting period</p></div>
+    <ul class="summary-list" id="exec-summary"></ul>
+  </section>
+  <section id="query-summaries">
+    <div class="section-head"><h2>Query Summaries</h2><p>Period overview and per-query breakdown — updates when date filters change</p></div>
+    <div id="period-summary" class="period-summary"></div>
+    <div class="query-summary-list" id="query-summary-list"></div>
+  </section>
+  <section id="products">
+    <div class="section-head"><h2>Product Volume</h2><p>Tickets by Jira Product Name field for the selected period</p></div>
+    <div class="panel"><h3>Tickets by Product</h3><div class="chart-wrap tall"><canvas id="productChart"></canvas></div></div>
+  </section>
+  <section id="insights">
+    <div class="section-head"><h2>Leadership Insights</h2><p>Answers to common executive questions — click to drill down</p></div>
+    <div class="insight-grid" id="insight-grid"></div>
+  </section>
+  <section id="queries">
+    <div class="section-head"><h2>Query Explorer</h2><p>Select a query to adjust dates, review stats, and view tickets</p></div>
+    <div class="query-select-panel panel">
+      <div class="query-select-row">
+        <label for="query-select">Jira query</label>
+        <select id="query-select" class="query-select"></select>
+      </div>
+      <div id="query-detail"></div>
+    </div>
+  </section>
+  <section id="kpis">
+    <div class="section-head"><h2>Leadership KPIs</h2><p>Portfolio health — click any card to drill down</p></div>
+    <div class="kpi-grid" id="kpi-grid"></div>
+    <div class="metric-cards" id="query-metrics"></div>
+  </section>
+  <section id="clients">
+    <div class="section-head"><h2>Client & Query Portfolio</h2><p>Volume, open rate, and risk by account</p></div>
+    <div class="grid-3">
+      <div class="panel"><h3>Ticket Volume by Client</h3><p style="font-size:.78rem;color:var(--muted);margin:-.5rem 0 .75rem">Client account queries only — labeled by account code</p><div class="chart-wrap tall"><canvas id="clientChart"></canvas></div></div>
+      <div class="panel"><h3>Open Rate by Client</h3><p style="font-size:.78rem;color:var(--muted);margin:-.5rem 0 .75rem">Account queries only — labeled by account code</p><div class="chart-wrap tall"><canvas id="openRateChart"></canvas></div></div>
+    </div>
+    <div class="panel" style="margin-top:1.25rem">
+      <h3>Client Detail Table</h3>
+      <table class="client-table"><thead><tr>
+        <th>Client / Query</th><th>Volume</th><th>Open</th><th>Open %</th><th>High Pri</th><th>Med. Resolution</th><th>Top Theme</th><th>Risk</th>
+      </tr></thead><tbody id="client-rows"></tbody></table>
+    </div>
+  </section>
+  <section id="bed-ratios">
+    <div class="section-head"><h2>Support Intensity Ratio</h2><p>Issues reported vs licensed beds by client account — updates with date filters</p></div>
+    <p id="bed-ratio-meta" style="font-size:.82rem;color:var(--muted);margin:-.5rem 0 1rem"></p>
+    <div class="grid-2">
+      <div class="panel"><h3>Tickets per 100 Beds</h3><p style="font-size:.78rem;color:var(--muted);margin:-.5rem 0 .75rem">Higher values indicate more support volume relative to bed count</p><div class="chart-wrap tall"><canvas id="bedRatioChart"></canvas></div></div>
+      <div class="panel"><h3>Issues per Bed</h3><p style="font-size:.78rem;color:var(--muted);margin:-.5rem 0 .75rem">Raw ratio for the filtered reporting period</p><div class="chart-wrap tall"><canvas id="issuesPerBedChart"></canvas></div></div>
+    </div>
+    <div class="panel" style="margin-top:1.25rem">
+      <h3>Issues per Bed by Client</h3>
+      <table class="client-table"><thead><tr>
+        <th>Account</th><th>Client</th><th>Beds</th><th>Issues</th><th>Issues / Bed</th><th>Tickets / 100 Beds</th>
+      </tr></thead><tbody id="bed-ratio-rows"></tbody></table>
+      <p id="bed-ratio-note" style="font-size:.78rem;color:var(--muted);margin-top:.75rem"></p>
+    </div>
+  </section>
+  <section id="operations">
+    <div class="section-head"><h2>Operational Performance</h2></div>
+    <div class="grid-2">
+      <div class="panel"><h3>Monthly Volume Trend</h3><div class="chart-wrap"><canvas id="trendChart"></canvas></div></div>
+      <div class="panel"><h3>Status Distribution</h3><div class="chart-wrap"><canvas id="statusChart"></canvas></div></div>
+      <div class="panel"><h3>Priority Mix</h3><div class="chart-wrap"><canvas id="priorityChart"></canvas></div></div>
+      <div class="panel"><h3>Day-of-Week Pattern</h3><div class="chart-wrap"><canvas id="dowChart"></canvas></div></div>
+    </div>
+    <div class="panel" style="margin-top:1.25rem">
+      <h3>Assignee Workload (Top 12)</h3>
+      <div id="assignee-bars"></div>
+    </div>
+  </section>
+  <section id="themes">
+    <div class="section-head"><h2>Common Assessed Issues</h2><p>Top recurring problems ranked by volume — click any card to view matching tickets</p></div>
+    <div id="assessed-issues-grid" class="assessed-grid"></div>
+    <div class="assessed-expand" id="assessed-issues-expand" style="display:none"></div>
+  </section>
+  <section id="issues">
+    <div class="section-head"><h2>Issue Explorer</h2></div>
+    <div class="filters" id="issue-filters"></div>
+    <input type="search" class="search-bar" id="issue-search" placeholder="Search key, summary, product, assignee, status, theme...">
+    <div id="issue-count-label" style="font-size:.82rem;color:var(--muted);margin-bottom:.5rem"></div>
+    <table class="issue-table"><thead><tr>
+      <th>Key</th><th>Summary</th><th>Product</th><th>Status</th><th>Priority</th><th>Created</th><th>Age / Resolution</th><th>Assignee</th>
+    </tr></thead><tbody id="issue-rows"></tbody></table>
+  </section>
+  <section id="recommendations">
+    <div class="section-head"><h2>Recommendations</h2><p>Suggested leadership actions based on portfolio analysis</p></div>
+    <div id="rec-list"></div>
+  </section>
+</main>
+</div>
+<div class="modal-overlay" id="modal"><div class="modal">
+  <div class="modal-header"><h3 id="modal-title"></h3><button class="modal-close" id="modal-close">&times;</button></div>
+  <div class="modal-body" id="modal-body"></div>
+</div></div>
+<script>
+const DATA = __DATA_JSON__;
+const charts = {};
+const CHART_COLORS = ['#7c3aed','#06b6d4','#f43f5e','#f59e0b','#10b981','#4f46e5','#ec4899','#14b8a6','#8b5cf6','#0ea5e9'];
+const CLOSED = new Set(['closed','done','resolved']);
+const HIGH_PRI = ['blocker','critical','highest','high','major','1','2'];
+
+const STATE = {
+  globalFrom: DATA.date_defaults?.from || null,
+  globalTo: DATA.date_defaults?.to || null,
+  queries: {},
+  selectedQueryId: null,
+};
+
+const GENERIC_THEMES = new Set([
+  'General Support','Support / IT Help','Support Tier 1','Other / Uncategorized',
+  'Other Reported Issue','T2 Escalation','Training / How-To','Loop Inquiry / General Info',
+]);
+
+const NOISE_PATTERNS = [
+  /^hello\s*inbox/i, /^icinga/i, /^wildfly alert/i, /^monitoring alert/i,
+  /^getwellnetwork caught/i, /^request for quotation/i, /^vendor information/i,
+  /we are pleased to inform you/i, /created from e-mail/i, /do not reply/i,
+  /insufficient ticket detail/i,
+];
+
+const ASSESSED_LABEL_PATTERNS = [
+  {re:/(?:did not|didn't|not|never)\s+(?:send|receive|get|arrive).*(?:password|reset).*(?:email|link)|forgot password option did not send|password reset email not/i, label:'Password reset email not received'},
+  {re:/(?:did not|didn't|not|never)\s+(?:send|receive|get|arrive).*(?:activation|activate).*(?:email|link)/i, label:'Activation email not received'},
+  {re:/\bforgot password\b/i, label:'Forgot password'},
+  {re:/\bpassword reset\b|\breset password\b|\breset link\b|\btemporary password\b/i, label:'Password reset failures'},
+  {re:/\bactivation\b|\bactivate\b|\bactivating\b|new loop account|provisioning/i, label:'Account activation issues'},
+  {re:/\blocked out\b|\baccount locked\b|\blockout\b|\block.?out\b|\btoo many.{0,20}(?:failed )?login/i, label:'Account lockouts'},
+  {re:/\baccess to loop\b|\bcannot log|\bcan.?t log|\bunable to log|\bnot able to log|\bunable to sign|\blogin fail|\bsign.?in to loop/i, label:'Login / access failures'},
+  {re:/\busername\s*\/?\s*password\b|\bcredentials\b|\bloop credentials\b|\bdon.?t know.{0,20}(password|credentials|username)/i, label:'Missing credentials'},
+  {re:/\b(no signal|no video feed|no picture|blank screen|black screen|no video)\b/i, label:'TV no signal / black screen'},
+  {re:/\b(no display|only sound|display just sound)\b/i, label:'TV no signal / black screen'},
+  {re:/\b(will not turn on|won.?t turn on|not turning on|will not power|won.?t power|not power|no power)\b/i, label:"TV won't power on"},
+  {re:/\b(no audio|no sound|audio out|sound not working|volume not|not hearing.{0,20}audio|no volume|volume.{0,15}(?:not|no|won't|will not))\b/i, label:'TV no sound'},
+  {re:/\b(tv channel|channel guide|no channels|guide not|channel issue|tv channels?|unable to watch|guest tv)\b/i, label:'TV channel / guide issues'},
+  {re:/\b((?:tv|room|mobile)\s*remote|remote.{0,25}(?:tv|television|procentric|pair|sync|not working|not syncing))\b/i, label:'TV remote / pairing'},
+  {re:/\b(screen mirror|screen mirroring|mirroring|casting|cast to|cast from)\b/i, label:'Screen mirroring / casting'},
+  {re:/\b(frozen tv|tv frozen|frozen stv|stv frozen|tv stuck)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:(?:tv|television|\bstv\b)\s+(?:is|was|has been|keeps getting|got)\s+(?:frozen|stuck)|(?:stuck|frozen)\s+on)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:(?:tv|television|home)\s+(?:screen|icon|logo)\s+(?:is\s+)?(?:frozen|stuck|not loading|will not load))\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:surf the web|web browser).{0,40}(?:frozen|stuck|not load|will not load|loading screen)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:loading screen|getwell one moment).{0,30}(?:frozen|stuck|will not load|not load)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:tv|television|\bstv\b).{0,25}(?:locked up|not responding)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(tv down|stv down|down tv|down stv|television down|tv offline|stv offline|widespread tv)\b/i, label:'TV down / offline'},
+  {re:/\b(unregister|registration|register (?:stv|tv|device)|wrong button during regist)\b/i, label:'TV unregister / registration'},
+  {re:/\b(gwn unavailable|getwell unavailable|gwn application is not|gw unavailable|getwell down)\b/i, label:'TV GWN unavailable'},
+  {re:/\b(not connecting to gwn|will not connect to get well|connect to get well)\b/i, label:'TV GWN unavailable'},
+  {re:/\b(not displaying|displayed location|menu|movie poster|error message)\b/i, label:'TV display / menu issues'},
+  {re:/\b(cannot connect to internet|offline and cannot connect|not connect to internet)\b/i, label:'TV internet / connectivity'},
+  {re:/\b(replacing the television|parts for a get well tv|parts for|new tv|new television|needs replaced)\b/i, label:'TV hardware / replacement'},
+  {re:/\b(request bypass|bypass education|intro video will not|education video|mandatory education)\b/i, label:'TV education / bypass'},
+  {re:/\b(procentric|patient room tv app|tv app|get well tv app|careboard tv|get well tv)\b/i, label:'TV app / Procentric'},
+  {re:/\b(pillow speaker|call bell|callbell|nurse call|bedside control|handset|pillowspeaker)/i, label:'Pillow speaker / call bell'},
+  {re:/\b(hl7|adt feed|rhapsody|interface down|adt message|wrong patient name|patient name.{0,30}showing)/i, label:'Integration / HL7 issues'},
+  {re:/\b(icinga|monitoralert|sysintegration|wildfly|heap space|kafka queue|jboss|critical alert|warning alert)/i, label:'Monitoring / alert failures'},
+  {re:/\b(wifi|wi-fi|vlan|firewall|\bvpn\b|dns|network outage|no connectivity|site-wide disconnect|power outage)/i, label:'Network / connectivity issues'},
+  {re:/\b(printer|printing)\b/i, label:'Printing issues'},
+  {re:/\b(tablet|ipad|instapower|battery|charger|hardware replacement|keyboard pairing|device down|device offline|not powering)/i, label:'Device hardware failures'},
+  {re:/\b(software defect|application error|crash|exception|stack trace|navtool|pixelated|homescreen|home screen)/i, label:'App / software errors'},
+  {re:/\b(opt(?:ing)?\.?\s*out|unsubscribe|stop (?:receiving|getting).{0,25}(?:notifications?|messages?|texts?|sms|loop))/i, label:'Notification opt-out requests'},
+  {re:/\b(close.{0,12}loop|close account|loop closure|delete.{0,15}loop|deactivate.{0,20}account)/i, label:'Account closure requests'},
+  {re:/\b(rounds\+|\brounds plus\b|\brounds system\b)/i, label:'Rounds+ application issues'},
+  {re:/\b(room assignment|bed swap|patient move|census|occupancy|adt mismatch)/i, label:'Room assignment / ADT issues'},
+  {re:/\b(patient education|care plan|discharge survey|orientation video|welcome video|education video|meal order)/i, label:'Patient education / content'},
+  {re:/\b(contact method.?phone|phone call|voip|call quality|dial tone|wrong number|voicemail|fax)/i, label:'Phone / call issues'},
+  {re:/\b(provision|provisioning|deploy|install|mapping|template|configuration change|bedlist|user access|new user|grant access)/i, label:'Configuration / setup requests'},
+  {re:/\b(change request|changemgmt|content change|tile change)/i, label:'Change requests'},
+  {re:/\b(escalat|tier 2|t2 support|msosupportt2)/i, label:'T2 escalations'},
+  {re:/\b(training request|how to|walkthrough|instruction guide)/i, label:'Training / how-to requests'},
+];
+
+const THEME_LABEL_FALLBACK = {
+  'Password Reset':'Password reset failures',
+  'Account Activation':'Account activation issues',
+  'New Account / Provisioning':'Account activation issues',
+  'Login / Access Failure':'Login / access failures',
+  'Credentials / Username Request':'Missing credentials',
+  'TV No Signal / Black Screen':'TV no signal / black screen',
+  'TV Power / Won\'t Turn On':"TV won't power on",
+  'TV Audio / No Sound':'TV no sound',
+  'TV Channels / Guide Issues':'TV channel / guide issues',
+  'TV Remote / Pairing Issues':'TV remote / pairing',
+  'Screen Mirroring / Casting':'Screen mirroring / casting',
+  'Patient TV App / Procentric':'TV app / Procentric',
+  'TV Frozen / Stuck':'TV frozen / stuck',
+  'TV Down / Offline':'TV down / offline',
+  'TV Unregister / Registration':'TV unregister / registration',
+  'TV GWN Unavailable':'TV GWN unavailable',
+  'TV Display / Menu Issues':'TV display / menu issues',
+  'TV Internet / Connectivity':'TV internet / connectivity',
+  'TV Hardware / Replacement':'TV hardware / replacement',
+  'TV Education / Bypass':'TV education / bypass',
+  'Pillow Speaker / Call Bell':'Pillow speaker / call bell',
+  'Integration / Interface / HL7':'Integration / HL7 issues',
+  'Monitoring / Alerts':'Monitoring / alert failures',
+  'Network / Connectivity':'Network / connectivity issues',
+  'Printing':'Printing issues',
+  'Device Hardware':'Device hardware failures',
+  'App / Software':'App / software errors',
+  'Notification Opt-Out / Messaging Preferences':'Notification opt-out requests',
+  'Account Closure / Deactivation':'Account closure requests',
+  'Rounds+ / Application':'Rounds+ application issues',
+  'Room Assignment / ADT':'Room assignment / ADT issues',
+  'Patient Education / Content':'Patient education / content',
+  'Phone':'Phone / call issues',
+  'Configuration / Setup':'Configuration / setup requests',
+  'Change Request':'Change requests',
+  'T2 Escalation':'T2 escalations',
+  'Training / How-To':'Training / how-to requests',
+};
+
+function stripSitePrefix(s){
+  return (s||'').replace(/^[A-Z0-9-]+:\s*/i,'').replace(/^(?:sign into|log into|access to)\s+loop account\s+[A-Z0-9-]+:\s*/i,'').trim();
+}
+
+function isNoiseText(text){
+  if(!text || text.length < 12) return true;
+  return NOISE_PATTERNS.some(re=>re.test(text));
+}
+
+const VAGUE_THEME_LABELS = new Set(['Other TV Issue','Other TV issues','Other Reported Issue','TV / Entertainment','Other / Uncategorized',...GENERIC_THEMES]);
+
+const TV_SUBTHEME_PATTERNS = [
+  {re:/\b(no signal|no video feed|no picture|blank screen|black screen|no video)\b/i, label:'TV no signal / black screen'},
+  {re:/\b(no display|only sound|display just sound)\b/i, label:'TV no signal / black screen'},
+  {re:/\b(will not turn on|won.?t turn on|not turning on|will not power|won.?t power|not power|no power)\b/i, label:"TV won't power on"},
+  {re:/\b(no audio|no sound|audio out|sound not working|volume not|not hearing.{0,20}audio|no volume|volume.{0,15}(?:not|no|won't|will not))\b/i, label:'TV no sound'},
+  {re:/\b(tv channel|channel guide|no channels|guide not|channel issue|tv channels?|unable to watch|guest tv)\b/i, label:'TV channel / guide issues'},
+  {re:/\b((?:tv|room|mobile)\s*remote|remote.{0,25}(?:tv|television|procentric|pair|sync|not working|not syncing))\b/i, label:'TV remote / pairing'},
+  {re:/\b(screen mirror|screen mirroring|mirroring|casting|cast to|cast from)\b/i, label:'Screen mirroring / casting'},
+  {re:/\b(frozen tv|tv frozen|frozen stv|stv frozen|tv stuck)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:(?:tv|television|\bstv\b)\s+(?:is|was|has been|keeps getting|got)\s+(?:frozen|stuck)|(?:stuck|frozen)\s+on)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:(?:tv|television|home)\s+(?:screen|icon|logo)\s+(?:is\s+)?(?:frozen|stuck|not loading|will not load))\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:surf the web|web browser).{0,40}(?:frozen|stuck|not load|will not load|loading screen)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:loading screen|getwell one moment).{0,30}(?:frozen|stuck|will not load|not load)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(?:tv|television|\bstv\b).{0,25}(?:locked up|not responding)\b/i, label:'TV frozen / stuck'},
+  {re:/\b(tv down|stv down|down tv|down stv|television down|tv offline|stv offline|widespread tv)\b/i, label:'TV down / offline'},
+  {re:/\b(unregister|registration|register (?:stv|tv|device)|wrong button during regist)\b/i, label:'TV unregister / registration'},
+  {re:/\b(gwn unavailable|getwell unavailable|gwn application is not|gw unavailable|getwell down)\b/i, label:'TV GWN unavailable'},
+  {re:/\b(not connecting to gwn|will not connect to get well|connect to get well)\b/i, label:'TV GWN unavailable'},
+  {re:/\b(not displaying|displayed location|menu|movie poster|error message)\b/i, label:'TV display / menu issues'},
+  {re:/\b(cannot connect to internet|offline and cannot connect|not connect to internet)\b/i, label:'TV internet / connectivity'},
+  {re:/\b(replacing the television|parts for a get well tv|parts for|new tv|new television|needs replaced)\b/i, label:'TV hardware / replacement'},
+  {re:/\b(request bypass|bypass education|intro video will not|education video|mandatory education)\b/i, label:'TV education / bypass'},
+  {re:/\b(procentric|patient room tv app|tv app|get well tv app|careboard tv|get well tv)\b/i, label:'TV app / Procentric'},
+];
+
+const TV_SUBTHEME_THEMES = new Set([
+  'TV No Signal / Black Screen','TV Power / Won\'t Turn On','TV Audio / No Sound',
+  'TV Channels / Guide Issues','TV Remote / Pairing Issues','Screen Mirroring / Casting',
+  'Patient TV App / Procentric','TV Frozen / Stuck','TV Down / Offline',
+  'TV Unregister / Registration','TV GWN Unavailable','TV Display / Menu Issues',
+  'TV Internet / Connectivity','TV Hardware / Replacement','TV Education / Bypass',
+  'Other TV Issue','TV / Entertainment',
+]);
+
+function tvSummaryLabel(issue){
+  for(const source of [issue.summary||'', issue.assessed_issue||'']){
+    let cleaned = stripSitePrefix(source).replace(/\s+/g,' ').trim();
+    if(!cleaned || cleaned.length < 8 || isNoiseText(cleaned)) continue;
+    if(cleaned.length > 60) cleaned = cleaned.substring(0,57).replace(/\s+\S*$/,'')+'…';
+    return cleaned.charAt(0).toUpperCase()+cleaned.slice(1);
+  }
+  return null;
+}
+
+function matchTvSubthemeLabel(text){
+  const lower = (text||'').toLowerCase();
+  for(const {re,label} of TV_SUBTHEME_PATTERNS){
+    if(re.test(lower)) return label;
+  }
+  return null;
+}
+
+function resolveTvSubthemeLabel(text, theme){
+  const label = matchTvSubthemeLabel(text);
+  if(label) return label;
+  const fallback = THEME_LABEL_FALLBACK[theme];
+  if(fallback && !VAGUE_THEME_LABELS.has(fallback)) return fallback;
+  return null;
+}
+
+function normalizeAssessedLabel(text, theme, summary){
+  const cleaned = stripSitePrefix(text).replace(/\s+/g,' ').trim();
+  if(!cleaned && TV_SUBTHEME_THEMES.has(theme)){
+    const fb = THEME_LABEL_FALLBACK[theme];
+    if(fb && !VAGUE_THEME_LABELS.has(fb)) return fb;
+  }
+  if(!cleaned) return THEME_LABEL_FALLBACK[theme] || null;
+  const lower = cleaned.toLowerCase();
+  if(TV_SUBTHEME_THEMES.has(theme)){
+    let tvLabel = matchTvSubthemeLabel(lower);
+    if(tvLabel) return tvLabel;
+    const sumCleaned = stripSitePrefix(summary||'').replace(/\s+/g,' ').trim();
+    if(sumCleaned){
+      tvLabel = matchTvSubthemeLabel(sumCleaned.toLowerCase());
+      if(tvLabel) return tvLabel;
+    }
+  }
+  for(const {re,label} of ASSESSED_LABEL_PATTERNS){
+    if(re.test(lower)) return label;
+  }
+  if(THEME_LABEL_FALLBACK[theme] && !VAGUE_THEME_LABELS.has(THEME_LABEL_FALLBACK[theme])) return THEME_LABEL_FALLBACK[theme];
+  if(GENERIC_THEMES.has(theme)) return null;
+  if(theme && theme !== 'General Support') return theme;
+  if(cleaned.length > 60){
+    const short = cleaned.substring(0,57).replace(/\s+\S*$/,'')+'…';
+    return short.charAt(0).toUpperCase()+short.slice(1);
+  }
+  return cleaned.charAt(0).toUpperCase()+cleaned.slice(1);
+}
+
+function computeAssessedIssues(issues){
+  const counts = {}, keys = {}, themes = {}, examples = {};
+  issues.forEach(i=>{
+    const raw = (i.assessed_issue||'').trim();
+    if(!raw || isNoiseText(raw)) return;
+    const theme = i.theme||(i.themes&&i.themes[0])||'';
+    const label = normalizeAssessedLabel(raw, theme, i.summary);
+    if(!label || VAGUE_THEME_LABELS.has(label)){
+      if(TV_SUBTHEME_THEMES.has(theme)){
+        const sumLabel = tvSummaryLabel(i);
+        if(sumLabel && !VAGUE_THEME_LABELS.has(sumLabel)){
+          counts[sumLabel]=(counts[sumLabel]||0)+1;
+          (keys[sumLabel]=keys[sumLabel]||[]).push(i.key);
+          themes[sumLabel]=theme||themes[sumLabel]||'';
+          if(!examples[sumLabel]) examples[sumLabel]=raw||i.summary||'';
+        }
+      }
+      return;
+    }
+    counts[label]=(counts[label]||0)+1;
+    (keys[label]=keys[label]||[]).push(i.key);
+    themes[label]=theme||themes[label]||'';
+    if(!examples[label]) examples[label]=raw;
+  });
+  const total = issues.length||1;
+  return Object.entries(counts)
+    .filter(([,count])=>count>=2)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0,20)
+    .map(([name,count])=>({
+      name, theme:themes[name], count,
+      pct:Math.round(100*count/total*10)/10,
+      issue_keys:keys[name]||[],
+      example:examples[name]||'',
+    }));
+}
+
+function initState(){
+  (DATA.queries||[]).forEach(q=>{
+    STATE.queries[q.id] = {
+      enabled: true,
+      from: q.date_from || DATA.date_defaults?.from,
+      to: q.date_to || DATA.date_defaults?.to,
+    };
+  });
+  if(!STATE.selectedQueryId && DATA.queries?.length){
+    STATE.selectedQueryId = DATA.queries[0].id;
+  }
+  document.getElementById('global-from').value = STATE.globalFrom || '';
+  document.getElementById('global-to').value = STATE.globalTo || '';
+}
+
+function esc(s){const d=document.createElement('div');d.textContent=s||'';return d.innerHTML}
+function parseDate(s){
+  if(!s) return null;
+  const d = new Date(s.slice(0,19).replace(' ','T'));
+  return isNaN(d) ? null : d;
+}
+function dateOnly(d){ return d ? d.toISOString().slice(0,10) : null; }
+function inRange(issue, fromStr, toStr){
+  const created = parseDate(issue.created);
+  if(!created) return true;
+  const day = dateOnly(created);
+  if(fromStr && day < fromStr) return false;
+  if(toStr && day > toStr) return false;
+  return true;
+}
+function isOpen(i){ return !CLOSED.has((i.status||'').toLowerCase()); }
+function isHighPri(i){ const l=(i.priority||'').toLowerCase(); return HIGH_PRI.some(p=>l.includes(p)); }
+function fmtHours(h){
+  if(h==null) return '—';
+  if(h<1) return Math.round(h*60)+' min';
+  if(h<24) return h.toFixed(1)+' hrs';
+  return (h/24).toFixed(1)+' days';
+}
+function median(arr){
+  if(!arr.length) return 0;
+  const s=[...arr].sort((a,b)=>a-b);
+  return s[Math.floor(s.length/2)];
+}
+
+function issuesForQuery(q){
+  const cfg = STATE.queries[q.id];
+  if(!cfg?.enabled) return [];
+  const from = cfg.from || STATE.globalFrom;
+  const to = cfg.to || STATE.globalTo;
+  return (q.issue_keys||[]).map(k=>DATA.issues[k]).filter(i=>i && inRange(i,from,to));
+}
+
+function activeIssues(){
+  const seen = new Map();
+  (DATA.queries||[]).forEach(q=>{
+    issuesForQuery(q).forEach(i=>{ if(i.key) seen.set(i.key,i); });
+  });
+  return [...seen.values()];
+}
+
+function activeDateRangeLabel(){
+  const fromStr = STATE.globalFrom || DATA.date_defaults?.from || '';
+  const toStr = STATE.globalTo || DATA.date_defaults?.to || '';
+  if(fromStr && toStr) return fromStr+' to '+toStr;
+  return DATA.period || 'selected period';
+}
+
+function isClientAccountQuery(q){
+  return q.is_client_account === true;
+}
+
+function clientCode(q){
+  if(q.code) return q.code;
+  return resolveClientAccountCode(q.name||'', q.jql||'').code;
+}
+
+function extractAccountCodeFromJql(jql, title){
+  const entries = [];
+  const re = /"([A-Z0-9-]+)\s*\[([A-Z0-9/-]+)\]:\s*([^"]*)"/g;
+  let m;
+  while((m = re.exec(jql||''))){
+    const prefix = m[1].trim();
+    const bc = m[2].trim();
+    const desc = m[3].trim();
+    if(bc.toUpperCase() !== 'N/A') entries.push([bc, desc]);
+    else if(prefix.toUpperCase() !== 'N/A') entries.push([prefix, desc]);
+  }
+  if(!entries.length) return '';
+  const codes = {};
+  entries.forEach(([bc])=>{ codes[bc] = (codes[bc]||0) + 1; });
+  const keys = Object.keys(codes);
+  if(keys.length === 1) return keys[0];
+  if(title){
+    const words = title.toLowerCase().replace(/[^\w\s]/g,' ').split(/\s+/).filter(w=>w.length>2);
+    let bestCode = '', bestScore = 0;
+    entries.forEach(([bc, desc])=>{
+      const descL = desc.toLowerCase();
+      const score = words.reduce((n,w)=>n+(descL.includes(w)?1:0),0);
+      if(score > bestScore){ bestScore = score; bestCode = bc; }
+    });
+    if(bestCode) return bestCode;
+  }
+  return keys.sort((a,b)=>codes[b]-codes[a])[0];
+}
+
+function jqlServedbyCodes(jql){
+  const codes = {};
+  const re = /"([A-Z0-9-]+)\s*\[([A-Z0-9/-]+)\]:\s*([^"]*)"/g;
+  let m;
+  while((m = re.exec(jql||''))){
+    const prefix = m[1].trim();
+    const bc = m[2].trim();
+    if(bc.toUpperCase() !== 'N/A') codes[bc.toUpperCase()] = (codes[bc.toUpperCase()]||0) + 1;
+    else if(prefix.toUpperCase() !== 'N/A') codes[prefix.toUpperCase()] = (codes[prefix.toUpperCase()]||0) + 1;
+  }
+  return codes;
+}
+
+function extractAccountCodeFromTitle(name){
+  const text = (name||'').trim();
+  const pm = text.match(/\(([^)]+)\)\s*$/);
+  if(pm){
+    const inner = pm[1].trim();
+    if(/^[A-Z0-9-]+$/.test(inner)) return inner;
+    const parts = inner.split(/,\s*/).map(s=>s.trim()).filter(Boolean);
+    for(const part of parts){
+      if(/^[A-Z0-9-]+$/.test(part)) return part;
+    }
+  }
+  const tm = text.match(/[-–]\s*([A-Z0-9-]+)\s*$/);
+  return tm ? tm[1] : '';
+}
+
+function resolveClientAccountCode(name, jql){
+  const text = (name||'').trim();
+  let accountName = text.replace(/\([^)]*\)\s*$/, '').trim();
+  accountName = accountName.replace(/[-–]\s*[A-Z0-9-]+\s*$/, '').trim() || text;
+
+  const servedby = jqlServedbyCodes(jql);
+  const servedbyKeys = Object.keys(servedby);
+  if(servedbyKeys.length === 1) return {name:accountName, code:servedbyKeys[0]};
+  if(servedbyKeys.length > 1){
+    const topCount = Math.max(...servedbyKeys.map(k=>servedby[k]));
+    const leaders = servedbyKeys.filter(k=>servedby[k] === topCount);
+    if(leaders.length === 1) return {name:accountName, code:leaders[0]};
+    const jqlCode = extractAccountCodeFromJql(jql, text);
+    if(jqlCode) return {name:accountName, code:jqlCode};
+    return {name:accountName, code:servedbyKeys.sort((a,b)=>servedby[b]-servedby[a])[0]};
+  }
+
+  const single = text.match(/^(.+?)\s*\(([A-Z0-9-]+)\)\s*$/);
+  if(single) return {name:single[1].trim(), code:single[2]};
+
+  const jqlCode = extractAccountCodeFromJql(jql, text);
+  if(jqlCode) return {name:accountName, code:jqlCode};
+
+  const pm = text.match(/\(([^)]+)\)\s*$/);
+  if(pm && pm[1].includes(',')){
+    for(const part of pm[1].split(/,\s*/)){
+      const p = part.trim();
+      if(/^[A-Z0-9-]+$/.test(p)) return {name:accountName, code:p};
+    }
+  }
+
+  const titleCode = extractAccountCodeFromTitle(text);
+  return {name:accountName, code:titleCode||''};
+}
+
+function parseClientName(name){
+  const m = (name||'').trim().match(/^(.+?)\s*\(([A-Z0-9-]+)\)\s*$/);
+  return m ? {name:m[1].trim(), code:m[2]} : {name:(name||'').trim(), code:''};
+}
+
+function clientAccountCode(c){
+  const resolved = resolveClientAccountCode(c.name||'', c.jql||'');
+  return resolved.code || c.code || '';
+}
+
+function clientChartLabel(c, maxLen=28){
+  const code = clientAccountCode(c);
+  const accountName = c.client_name || parseClientName(c.name||'').name;
+  if(!code) return (accountName||'Unknown').substring(0, maxLen);
+  if(!accountName) return code;
+  const suffix = ' ('+code+')';
+  const budget = maxLen - suffix.length;
+  if(budget <= 0) return code;
+  if(accountName.length <= budget) return accountName + suffix;
+  return accountName.substring(0, budget - 1).trim() + '…' + suffix;
+}
+
+function clientOpenRateLabel(c){
+  return clientAccountCode(c) || '—';
+}
+
+function clientTableCell(c){
+  const code = c.code || clientCode(c);
+  const accountName = c.client_name || parseClientName(c.name||'').name;
+  if(code && accountName){
+    return `<strong>${esc(accountName)}</strong> <span style="color:var(--muted)">(${esc(code)})</span>`;
+  }
+  return `<strong>${esc(c.name||code||'Unknown')}</strong>`;
+}
+
+function computeTrendingIssues(issues){
+  const grouped = computeAssessedIssues(issues);
+  if(grouped.length) return grouped;
+  const counts = {}, keys = {}, themes = {}, examples = {};
+  issues.forEach(i=>{
+    let text = stripSitePrefix(i.assessed_issue || i.summary || '').trim();
+    const theme = i.theme || (i.themes && i.themes[0]) || '';
+    if(!text || text.length < 12 || isNoiseText(text)) return;
+    if(GENERIC_THEMES.has(theme) && !i.assessed_issue) return;
+    counts[text]=(counts[text]||0)+1;
+    (keys[text]=keys[text]||[]).push(i.key);
+    themes[text]=theme;
+    if(!examples[text]) examples[text]=text;
+  });
+  const total = issues.length||1;
+  return Object.entries(counts)
+    .filter(([, count]) => count >= 2)
+    .sort((a,b)=>b[1]-a[1])
+    .slice(0, 20)
+    .map(([name,count])=>({
+      name, count,
+      pct: Math.round(100*count/total*10)/10,
+      issue_keys: keys[name]||[],
+      theme: themes[name]||'',
+      example: examples[name]||'',
+    }));
+}
+
+function computePeriodSummary(issues, queries, portfolio){
+  const dateLabel = activeDateRangeLabel();
+  const enabledQueries = queries.filter(q=>STATE.queries[q.id]?.enabled);
+  const clientQueries = enabledQueries.filter(isClientAccountQuery);
+  const open = issues.filter(isOpen);
+  const high = issues.filter(isHighPri);
+  const trending = computeTrendingIssues(issues).slice(0, 3);
+  const products = computeProducts(issues).slice(0, 3);
+  const paragraphs = [];
+  paragraphs.push('Across '+enabledQueries.length+' active '+(enabledQueries.length===1?'query':'queries')+', '+issues.length.toLocaleString()+' unique ticket'+(issues.length===1?' was':'s were')+' recorded for '+dateLabel+'.');
+  paragraphs.push(open.length.toLocaleString()+' remain open ('+Math.round(100*open.length/(issues.length||1)*10)/10+'% of volume). '+high.length+' high or critical priority ticket'+(high.length===1?' was':'s were')+' identified.');
+  if(clientQueries.length){
+    const clientVol = clientQueries.reduce((n,q)=>n+issuesForQuery(q).length,0);
+    paragraphs.push(clientQueries.length+' client account'+(clientQueries.length===1?'':'s')+' contributed '+clientVol.toLocaleString()+' ticket'+(clientVol===1?'':'s')+' in this filtered set.');
+  }
+  if(trending.length){
+    paragraphs.push('Top recurring problems: '+trending.map(t=>{
+      const label = t.name.length>90 ? t.name.substring(0,90)+'…' : t.name;
+      return '"'+label+'" ('+t.count+'×)';
+    }).join('; ')+'.');
+  }
+  if(products.length){
+    paragraphs.push('Product mix: '+products.map(p=>p.name+' ('+p.count+')').join(', ')+'.');
+  }
+  const med = portfolio.kpis?.find(k=>k.id==='median_resolution');
+  if(med?.value && med.value!=='—'){
+    paragraphs.push('Median resolution time: '+med.value+'.');
+  }
+  return {dateLabel, paragraphs};
+}
+
+function computeQueryIssueSummary(query){
+  const issues=issuesForQuery(query);
+  if(!issues.length) return null;
+  const trending=computeTrendingIssues(issues).slice(0,4);
+  const products=computeProducts(issues).slice(0,3);
+  const high=issues.filter(isHighPri);
+  const openHigh=high.filter(isOpen).length;
+  const paragraphs=[];
+  paragraphs.push('During the selected period, '+issues.length.toLocaleString()+' ticket'+(issues.length===1?' was':'s were')+' recorded for this query.');
+  if(trending.length){
+    paragraphs.push('Most frequent reported problems: '+trending.slice(0,4).map(t=>{
+      const text=t.name.length>100?t.name.substring(0,100)+'…':t.name;
+      return '"'+text+'" ('+t.count+'×)';
+    }).join('; ')+'.');
+  }
+  if(products.length){
+    paragraphs.push('Tickets by product: '+products.map(p=>p.name+' ('+p.count+')').join(', ')+'.');
+  }
+  if(high.length){
+    let line=high.length+' high or critical priority ticket'+(high.length===1?'':'s')+' were identified';
+    if(openHigh) line+=' ('+openHigh+' still open)';
+    paragraphs.push(line+'.');
+  } else {
+    paragraphs.push('No high or critical priority tickets were identified in this filtered set.');
+  }
+  return {query,issues,paragraphs,themes:trending,assessed:trending,issue_keys:issues.map(i=>i.key)};
+}
+
+function renderQuerySummaries(queries, issues, portfolio){
+  const host=document.getElementById('query-summary-list');
+  const periodHost=document.getElementById('period-summary');
+  const summary=computePeriodSummary(issues, queries, portfolio);
+  periodHost.innerHTML='<span class="period-range">'+esc(summary.dateLabel)+'</span>'+summary.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('');
+
+  const summaries=queries
+    .filter(q=>STATE.queries[q.id]?.enabled)
+    .map(q=>computeQueryIssueSummary(q))
+    .filter(Boolean)
+    .sort((a,b)=>b.issues.length-a.issues.length);
+  if(!summaries.length){
+    host.innerHTML='<p class="qs-empty">No tickets match the current date filters for enabled queries.</p>';
+    return;
+  }
+  host.innerHTML=summaries.map((s,idx)=>`
+    <details class="query-summary" ${idx===0?'open':''} data-keys='${JSON.stringify(s.issue_keys)}' data-title="${esc(s.query.name)}">
+      <summary><span class="qs-title">${esc(s.query.name)}</span><span class="qs-meta">${s.issues.length.toLocaleString()} tickets</span></summary>
+      <div class="qs-body">${s.paragraphs.map(p=>'<p>'+esc(p)+'</p>').join('')}</div>
+    </details>`).join('');
+  host.querySelectorAll('.query-summary').forEach(el=>{
+    el.querySelector('.qs-body')?.addEventListener('dblclick',e=>e.stopPropagation());
+  });
+}
+
+function computePortfolio(issues){
+  if(!issues.length) return {kpis:[], monthly_trend:[], day_of_week:[], assignees:[], stale_open_keys:[], long_running_keys:[]};
+  const open = issues.filter(isOpen);
+  const high = issues.filter(isHighPri);
+  const resH = issues.map(i=>i.resolution_hours).filter(h=>h!=null);
+  const openAges = issues.filter(i=>isOpen(i)&&i.age_days!=null).map(i=>i.age_days);
+  const med = median(resH);
+  const mean = resH.length ? resH.reduce((a,b)=>a+b,0)/resH.length : 0;
+  const pct72 = resH.length ? Math.round(100*resH.filter(h=>h>72).length/resH.length*10)/10 : 0;
+  const stale = issues.filter(i=>isOpen(i)&&i.age_days>14);
+  const longRun = issues.filter(i=>i.resolution_hours>72);
+  const monthly = {}, dow = {};
+  const dayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  issues.forEach(i=>{
+    const c = parseDate(i.created);
+    if(c){
+      monthly[c.toISOString().slice(0,7)]=(monthly[c.toISOString().slice(0,7)]||0)+1;
+      const dn = dayNames[c.getDay()];
+      dow[dn]=(dow[dn]||0)+1;
+    }
+  });
+  const assignee = {};
+  issues.forEach(i=>{ const n=(i.assignee||'Unassigned').trim(); assignee[n]=(assignee[n]||0)+1; });
+  const assignees = Object.entries(assignee).sort((a,b)=>b[1]-a[1]).slice(0,12).map(([name,count])=>({
+    name,count, issue_keys: issues.filter(i=>(i.assignee||'Unassigned').trim()===name).map(i=>i.key)
+  }));
+  const kpis = [
+    {id:'total',label:'Total Issues',value:issues.length,sub:issues.length.toLocaleString()+' in filtered set',tone:'neutral'},
+    {id:'open',label:'Open Backlog',value:open.length,sub:Math.round(100*open.length/issues.length*10)/10+'% of portfolio',tone:open.length>issues.length*0.15?'warn':'good'},
+    {id:'high_priority',label:'High / Critical',value:high.length,sub:Math.round(100*high.length/issues.length*10)/10+'% of volume',tone:high.length>issues.length*0.05?'danger':'neutral'},
+    {id:'median_resolution',label:'Median Resolution',value:fmtHours(med),sub:resH.length?'mean '+fmtHours(mean):'no resolved data',tone:med>48?'warn':'good',is_text:true},
+    {id:'over_72h',label:'> 72 hr Resolution',value:pct72+'%',sub:longRun.length+' tickets',tone:pct72>20?'danger':'neutral',is_text:true},
+    {id:'stale_open',label:'Open > 14 Days',value:stale.length,sub:'aging backlog risk',tone:stale.length?'danger':'good'},
+  ];
+  return {
+    kpis, open_count:open.length, monthly_trend:Object.entries(monthly).sort().map(([month,count])=>({month,count})),
+    day_of_week:['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].filter(d=>dow[d]).map(d=>({day:d,count:dow[d]})),
+    assignees, stale_open_keys:stale.map(i=>i.key), long_running_keys:longRun.map(i=>i.key),
+  };
+}
+
+function computeClientInsights(queries){
+  return queries.map(q=>{
+    const qIssues = issuesForQuery(q);
+    const resolved = resolveClientAccountCode(q.name||'', q.jql||'');
+    const code = resolved.code || q.code || '';
+    const clientName = q.client_name || resolved.name;
+    if(!qIssues.length){
+      return {
+        ...q, is_client_account: q.is_client_account === true,
+        code, client_name: clientName,
+        display_label: clientOpenRateLabel({name:q.name, jql:q.jql, code, client_name: clientName}),
+        count:0, open_count:0, closed_count:0, high_priority:0, open_rate_pct:0,
+        median_resolution_label:'—', top_theme:'', risk:'low', issue_keys:[],
+      };
+    }
+    const openC = qIssues.filter(isOpen).length;
+    const high = qIssues.filter(isHighPri).length;
+    const rh = qIssues.map(i=>i.resolution_hours).filter(h=>h!=null);
+    const med = median(rh);
+    const openRate = Math.round(100*openC/qIssues.length*10)/10;
+    const themes = {};
+    qIssues.forEach(i=>(i.themes||[]).forEach(t=>themes[t]=(themes[t]||0)+1));
+    const topTheme = Object.entries(themes).sort((a,b)=>b[1]-a[1])[0]?.[0]||'';
+    let risk='low';
+    if(qIssues.length>=500&&openRate>20) risk='high';
+    else if(qIssues.length>=200||openRate>30||high>=10) risk='medium';
+    return {
+      ...q, is_client_account: q.is_client_account === true,
+      count:qIssues.length, issue_keys:qIssues.map(i=>i.key), code, client_name: clientName,
+      display_label: clientOpenRateLabel({name:q.name, jql:q.jql, code, client_name: clientName}),
+      open_count:openC, closed_count:qIssues.length-openC, high_priority:high,
+      open_rate_pct:openRate, median_resolution_hours:med,
+      median_resolution_label:rh.length?fmtHours(med):'—', top_theme:topTheme, risk,
+    };
+  }).sort((a,b)=>b.count-a.count);
+}
+
+function lookupBedCount(client){
+  if(client.bed_count != null && client.bed_count !== '') return client.bed_count;
+  const code = (client.code || resolveClientAccountCode(client.name||'', client.jql||'').code || '').toUpperCase();
+  const servedby = DATA.bed_counts?.by_servedby || {};
+  const account = DATA.bed_counts?.by_accountcode || {};
+  return servedby[code] ?? account[code] ?? null;
+}
+
+function computeBedRatioRows(clients){
+  return clients
+    .filter(c=>c.is_client_account)
+    .map(c=>{
+      const beds = lookupBedCount(c);
+      const count = c.count || 0;
+      return {
+        ...c,
+        bed_count: beds,
+        issues_per_bed: beds ? count / beds : null,
+        tickets_per_100_beds: beds ? (count / beds) * 100 : null,
+      };
+    })
+    .filter(c=>c.count > 0 || c.bed_count)
+    .sort((a,b)=>{
+      if(a.tickets_per_100_beds == null && b.tickets_per_100_beds == null) return b.count - a.count;
+      if(a.tickets_per_100_beds == null) return 1;
+      if(b.tickets_per_100_beds == null) return -1;
+      return b.tickets_per_100_beds - a.tickets_per_100_beds;
+    });
+}
+
+function formatBedRatio(value, digits=3){
+  if(value == null || Number.isNaN(value)) return '—';
+  return Number(value).toFixed(digits);
+}
+
+function renderBedRatios(clients){
+  const rows = computeBedRatioRows(clients);
+  const activeClients = rows.filter(r=>r.count > 0);
+  const withBeds = activeClients.filter(r=>r.bed_count);
+  const meta = document.getElementById('bed-ratio-meta');
+  if(meta){
+    meta.textContent = withBeds.length + ' of ' + activeClients.length + ' active client accounts matched to bed data'
+      + (DATA.bed_counts?.source_file ? ' · source: ' + DATA.bed_counts.source_file : '');
+  }
+  const note = document.getElementById('bed-ratio-note');
+  if(note){
+    const unmatched = activeClients.filter(r=>!r.bed_count);
+    note.textContent = unmatched.length
+      ? 'No bed data for: ' + unmatched.map(r=>r.code || clientChartLabel(r, 24)).filter(Boolean).join(', ')
+      : '';
+  }
+  const chartRows = withBeds.slice(0, 15);
+  if(chartRows.length){
+    makeChart('bedRatioChart','bar',chartRows.map(r=>clientOpenRateLabel(r)),chartRows.map(r=>Math.round(r.tickets_per_100_beds*100)/100),
+      {bg:chartRows.map((_,i)=>CHART_COLORS[i%CHART_COLORS.length]), options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>{ const r=chartRows[items[0].dataIndex]; return (r.client_name||r.name||'')+' ('+clientOpenRateLabel(r)+')'; },label:ctx=>ctx.parsed.x+' tickets / 100 beds ('+chartRows[ctx.dataIndex].count+' issues)'}}},scales:{x:{beginAtZero:true,grid:{color:'#e0e7ff'}},y:{grid:{display:false}}}}});
+    makeChart('issuesPerBedChart','bar',chartRows.map(r=>clientOpenRateLabel(r)),chartRows.map(r=>Math.round(r.issues_per_bed*1000)/1000),
+      {bg:chartRows.map((_,i)=>CHART_COLORS[(i+2)%CHART_COLORS.length]), options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>{ const r=chartRows[items[0].dataIndex]; return (r.client_name||r.name||'')+' ('+clientOpenRateLabel(r)+')'; },label:ctx=>ctx.parsed.x+' issues / bed ('+chartRows[ctx.dataIndex].count+' issues)'}}},scales:{x:{beginAtZero:true,grid:{color:'#e0e7ff'}},y:{grid:{display:false}}}}});
+  } else {
+    ['bedRatioChart','issuesPerBedChart'].forEach(id=>{
+      if(charts[id]){ charts[id].destroy(); delete charts[id]; }
+    });
+  }
+  const tbody = document.getElementById('bed-ratio-rows');
+  if(!tbody) return;
+  tbody.innerHTML = rows.map(r=>`
+    <tr data-keys='${JSON.stringify(r.issue_keys)}' data-title="${esc(r.name)}" data-select-key="${esc(r.id || r.code || r.name)}">
+      <td>${esc(r.code || '—')}</td>
+      <td>${esc(r.client_name || parseClientName(r.name||'').name || r.name)}</td>
+      <td>${r.bed_count != null ? r.bed_count.toLocaleString() : '—'}</td>
+      <td>${r.count.toLocaleString()}</td>
+      <td>${formatBedRatio(r.issues_per_bed)}</td>
+      <td>${formatBedRatio(r.tickets_per_100_beds, 2)}</td>
+    </tr>`).join('');
+  tbody.querySelectorAll('tr').forEach(tr=>tr.addEventListener('click',()=>showIssues(JSON.parse(tr.dataset.keys),tr.dataset.title,{type:'bed-ratio-row',key:tr.dataset.selectKey})));
+}
+
+function computeThemes(issues){
+  const counts = {}, keys = {}, examples = {};
+  issues.forEach(i=>{
+    const t=i.theme||(i.themes&&i.themes[0])||'General Support';
+    counts[t]=(counts[t]||0)+1;
+    (keys[t]=keys[t]||[]).push(i.key);
+    const a=(i.assessed_issue||'').trim();
+    if(a){ (examples[t]=examples[t]||new Set()).add(a); }
+  });
+  const total = issues.length||1;
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).slice(0,20).map(([name,count])=>({
+    name,count,pct:Math.round(100*count/total*10)/10,
+    issue_keys:keys[name]||[],
+    examples:examples[name]?[...examples[name]].slice(0,3):[]
+  }));
+}
+
+function computeProducts(issues){
+  const counts = {}, keys = {};
+  issues.forEach(i=>{
+    const p=i.product||'Unassigned';
+    counts[p]=(counts[p]||0)+1;
+    (keys[p]=keys[p]||[]).push(i.key);
+  });
+  const total = issues.length||1;
+  return Object.entries(counts).sort((a,b)=>b[1]-a[1]).map(([name,count])=>({
+    name,count,pct:Math.round(100*count/total*10)/10,issue_keys:keys[name]||[]
+  }));
+}
+
+function computeStatuses(issues){
+  const c={}; issues.forEach(i=>{ const s=i.status||'Unknown'; c[s]=(c[s]||0)+1; });
+  return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([name,count])=>({
+    name,count, issue_keys:issues.filter(i=>i.status===name).map(i=>i.key)
+  }));
+}
+
+function computePriorities(issues){
+  const c={}; issues.forEach(i=>{ const p=i.priority||'None'; c[p]=(c[p]||0)+1; });
+  return Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([name,count])=>({
+    name,count, issue_keys:issues.filter(i=>i.priority===name).map(i=>i.key)
+  }));
+}
+
+function leadershipInsights(issues, clients, portfolio){
+  const insights = [];
+  if(!issues.length) return [{q:'No data',a:'Adjust date ranges or enable queries',detail:'',tone:'warn',keys:[]}];
+  const clientAccounts = clients.filter(c=>c.is_client_account && c.count>0);
+  const top = clientAccounts[0];
+  if(top) insights.push({q:'Highest volume client',a:clientChartLabel(top, 40)+' — '+top.count.toLocaleString()+' tickets',detail:top.open_rate_pct+'% still open · '+top.risk+' risk',tone:top.risk==='high'?'danger':top.risk==='medium'?'warn':'good',keys:top.issue_keys});
+  const risky = clientAccounts.filter(c=>c.risk==='high'||c.open_rate_pct>25);
+  insights.push({q:'Clients needing attention',a:risky.length?risky.length+' client(s) flagged':'No high-risk clients',detail:risky.length?risky.slice(0,3).map(c=>clientChartLabel(c, 24)).join(', ')+'…':'Open rates within normal range',tone:risky.length?'danger':'good',keys:risky.flatMap(c=>c.issue_keys)});
+  const trending = computeTrendingIssues(issues);
+  if(trending[0]){
+    const label = trending[0].name.length>60 ? trending[0].name.substring(0,60)+'…' : trending[0].name;
+    insights.push({q:'Top recurring issue',a:label+' ('+trending[0].count+'×)',detail:trending[0].pct+'% of filtered volume',tone:'neutral',keys:trending[0].issue_keys});
+  }
+  insights.push({q:'Portfolio open rate',a:Math.round(100*portfolio.open_count/issues.length*10)/10+'%',detail:portfolio.open_count+' open of '+issues.length+' filtered tickets',tone:portfolio.open_count>issues.length*0.2?'warn':'good',keys:issues.filter(isOpen).map(i=>i.key)});
+  const med = portfolio.kpis.find(k=>k.id==='median_resolution');
+  insights.push({q:'Typical resolution time',a:med?.value||'—',detail:med?.sub||'',tone:med?.tone||'neutral',keys:portfolio.long_running_keys});
+  if(portfolio.stale_open_keys?.length) insights.push({q:'Aging backlog',a:portfolio.stale_open_keys.length+' tickets open > 14 days',detail:'May indicate capacity or escalation gaps',tone:'danger',keys:portfolio.stale_open_keys});
+  const topAssignee = portfolio.assignees?.[0];
+  if(topAssignee) insights.push({q:'Heaviest workload',a:topAssignee.name+' ('+topAssignee.count+' tickets)',detail:'Top assignee in filtered period',tone:'neutral',keys:topAssignee.issue_keys});
+  const highPri = issues.filter(isHighPri);
+  insights.push({q:'Critical / high priority',a:highPri.length+' tickets',detail:Math.round(100*highPri.length/issues.length*10)/10+'% of filtered volume',tone:highPri.length>issues.length*0.05?'danger':'neutral',keys:highPri.map(i=>i.key)});
+  return insights;
+}
+
+function priorityBadge(p){
+  const l=(p||'').toLowerCase();
+  if(HIGH_PRI.some(x=>l.includes(x))) return '<span class="badge badge-high">'+esc(p)+'</span>';
+  if(['medium','3'].some(x=>l.includes(x))) return '<span class="badge badge-medium">'+esc(p)+'</span>';
+  if(['low','minor','4','5'].some(x=>l.includes(x))) return '<span class="badge badge-low">'+esc(p)+'</span>';
+  return '<span class="badge badge-default">'+esc(p||'—')+'</span>';
+}
+
+let activeFilters={}, drilldownIssues=null;
+const ASSESSED_ISSUES_INITIAL = 8;
+let assessedIssuesExpanded = false;
+let selectedDrilldown = null;
+
+function clearSelectedDrilldown(){
+  selectedDrilldown = null;
+  document.querySelectorAll('.selected-drilldown').forEach(el=>{
+    el.classList.remove('selected','selected-drilldown');
+    el.removeAttribute('aria-selected');
+  });
+}
+
+function setSelectedDrilldown(type, key){
+  if(!type || key == null || key === '') return;
+  selectedDrilldown = {type, key:String(key)};
+  applyDrilldownSelection();
+}
+
+function applyDrilldownSelection(){
+  document.querySelectorAll('.selected-drilldown').forEach(el=>{
+    el.classList.remove('selected','selected-drilldown');
+    el.removeAttribute('aria-selected');
+  });
+  if(!selectedDrilldown) return;
+  const {type, key} = selectedDrilldown;
+  let el = null;
+  if(type === 'assessed'){
+    el = [...document.querySelectorAll('.assessed-card')].find(c=>c.dataset.selectKey === key);
+  } else if(type === 'insight'){
+    el = [...document.querySelectorAll('.insight-card')].find(c=>c.dataset.selectKey === key);
+  } else if(type === 'kpi'){
+    el = document.querySelector(`.kpi[data-k="${CSS.escape(key)}"]`);
+  } else if(type === 'client-row'){
+    el = [...document.querySelectorAll('#client-rows tr')].find(tr=>tr.dataset.selectKey === key);
+  } else if(type === 'bed-ratio-row'){
+    el = [...document.querySelectorAll('#bed-ratio-rows tr')].find(tr=>tr.dataset.selectKey === key);
+  } else if(type === 'bar-row'){
+    el = [...document.querySelectorAll('#assignee-bars .bar-row')].find(r=>r.dataset.selectKey === key);
+  } else if(type === 'm-card'){
+    el = [...document.querySelectorAll('.m-card')].find(c=>c.dataset.selectKey === key);
+  } else if(type === 'query'){
+    el = document.querySelector('.query-detail-card');
+  }
+  if(el){
+    el.classList.add('selected','selected-drilldown');
+    el.setAttribute('aria-selected','true');
+  }
+}
+
+function renderAssessedIssueCard(t, i){
+  const example = t.example && t.example !== t.name
+    ? (t.example.length > 72 ? t.example.substring(0, 69) + '…' : t.example)
+    : '';
+  return `<div class="assessed-card" data-keys='${JSON.stringify(t.issue_keys)}' data-title="${esc(t.name)}" data-select-key="${esc(t.name)}" data-index="${i}" role="button" tabindex="0">
+    <div class="assessed-card-head">
+      <div class="assessed-card-label" title="${esc(t.name)}">${esc(t.name)}</div>
+      <span class="assessed-count">${t.count} · ${t.pct}%</span>
+    </div>
+    ${example ? '<div class="assessed-card-example" title="'+esc(example)+'">e.g. '+esc(example)+'</div>' : ''}
+    ${t.theme ? '<div class="assessed-card-meta">'+esc(t.theme)+'</div>' : ''}
+  </div>`;
+}
+
+function renderAssessedIssues(themes){
+  const grid = document.getElementById('assessed-issues-grid');
+  const expandHost = document.getElementById('assessed-issues-expand');
+  if(!themes.length){
+    grid.innerHTML = '<p class="assessed-empty">No recurring issue patterns in the filtered period (need 2+ tickets with the same problem type).</p>';
+    expandHost.style.display = 'none';
+    return;
+  }
+  const visible = assessedIssuesExpanded ? themes : themes.slice(0, ASSESSED_ISSUES_INITIAL);
+  grid.innerHTML = visible.map((t, i) => renderAssessedIssueCard(t, i)).join('');
+  grid.querySelectorAll('.assessed-card').forEach(card => {
+    const open = ()=>showIssues(JSON.parse(card.dataset.keys), card.dataset.title, {type:'assessed', key:card.dataset.selectKey});
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); open(); } });
+  });
+  applyDrilldownSelection();
+  const hidden = themes.length - ASSESSED_ISSUES_INITIAL;
+  if(hidden > 0){
+    expandHost.style.display = 'block';
+    expandHost.innerHTML = assessedIssuesExpanded
+      ? '<button type="button" class="assessed-expand-btn" id="assessed-toggle">Show fewer</button>'
+      : '<button type="button" class="assessed-expand-btn" id="assessed-toggle">Show '+hidden+' more</button>';
+    document.getElementById('assessed-toggle').addEventListener('click', () => {
+      assessedIssuesExpanded = !assessedIssuesExpanded;
+      renderAssessedIssues(themes);
+    });
+  } else {
+    expandHost.style.display = 'none';
+    expandHost.innerHTML = '';
+  }
+}
+
+function showIssues(keys,title,source){
+  const issues=keys.map(k=>DATA.issues[k]).filter(Boolean);
+  if(!issues.length){alert('No issues in current filter');return}
+  if(source) setSelectedDrilldown(source.type, source.key);
+  else clearSelectedDrilldown();
+  drilldownIssues=issues;
+  document.getElementById('issues').scrollIntoView({behavior:'smooth'});
+  activeFilters={}; renderFilters(); renderIssueTable(issues);
+  document.getElementById('issue-count-label').textContent=title+' — '+issues.length+' issue(s). Click a row for details.';
+}
+
+function openIssue(key){
+  const i=DATA.issues[key]; if(!i)return;
+  document.getElementById('modal-title').textContent=i.key+': '+i.summary;
+  const age=i.is_open?(i.age_days?i.age_days+' days open':'Open'):'';
+  const res=i.resolution_hours!=null?fmtHours(i.resolution_hours):'';
+  document.getElementById('modal-body').innerHTML=`
+    <dl class="detail-grid">
+      <dt>Status</dt><dd>${esc(i.status)}</dd>
+      <dt>Priority</dt><dd>${priorityBadge(i.priority)}</dd>
+      <dt>Resolution</dt><dd>${esc(i.resolution||'—')}</dd>
+      <dt>Assignee</dt><dd>${esc(i.assignee||'—')}</dd>
+      <dt>Reporter</dt><dd>${esc(i.reporter||'—')}</dd>
+      <dt>Created</dt><dd>${esc(i.created)}</dd>
+      <dt>Resolved</dt><dd>${esc(i.resolved||'—')}</dd>
+      <dt>Timing</dt><dd>${esc(age||res||'—')}</dd>
+      <dt>Assessed issue</dt><dd>${esc(i.assessed_issue||'—')}</dd>
+      <dt>Theme</dt><dd>${esc(i.theme||(i.themes||[]).join(', ')||'—')}</dd>
+      <dt>Product</dt><dd>${esc(i.product||'—')}</dd>
+      ${i.theme_evidence&&i.theme_evidence.length?'<dt>Evidence</dt><dd>'+esc(i.theme_evidence.join(', '))+'</dd>':''}
+      <dt>Labels</dt><dd>${esc(i.labels||'—')}</dd>
+      <dt>Components</dt><dd>${esc(i.components||'—')}</dd>
+    </dl>
+    <div class="detail-block"><h4>Description</h4>${esc(i.description)||'<em>No description</em>'}</div>
+    ${i.comments_preview?'<div class="detail-block"><h4>Comments ('+esc(i.comment_count)+')</h4>'+esc(i.comments_preview)+'</div>':''}`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function renderIssueTable(issues){
+  const tbody=document.getElementById('issue-rows');
+  tbody.innerHTML=issues.slice(0,500).map(i=>{
+    const timing=i.is_open?(i.age_days?i.age_days+'d open':'Open'):(i.resolution_hours!=null?fmtHours(i.resolution_hours):'—');
+    return `<tr data-key="${esc(i.key)}"><td><strong>${esc(i.key)}</strong></td><td>${esc(i.summary)}</td><td>${esc(i.product||'Unassigned')}</td><td>${esc(i.status)}</td><td>${priorityBadge(i.priority)}</td><td>${esc((i.created||'').slice(0,10))}</td><td>${esc(String(timing))}</td><td>${esc(i.assignee||'—')}</td></tr>`;
+  }).join('');
+  if(issues.length>500) tbody.innerHTML+='<tr><td colspan="8" style="color:var(--muted);font-style:italic">Showing first 500 of '+issues.length+'</td></tr>';
+  tbody.querySelectorAll('tr[data-key]').forEach(tr=>tr.addEventListener('click',()=>openIssue(tr.dataset.key)));
+}
+
+function applyFilters(){
+  let issues = drilldownIssues || activeIssues();
+  if(activeFilters.open) issues=issues.filter(isOpen);
+  if(activeFilters.high) issues=issues.filter(isHighPri);
+  if(activeFilters.stale) issues=issues.filter(i=>isOpen(i)&&i.age_days>14);
+  if(activeFilters.long) issues=issues.filter(i=>i.resolution_hours>72);
+  const q=document.getElementById('issue-search').value.toLowerCase();
+  if(q) issues=issues.filter(i=>[i.key,i.summary,i.product,i.status,i.priority,i.assignee,i.labels,i.theme,i.assessed_issue].join(' ').toLowerCase().includes(q));
+  renderIssueTable(issues);
+  const total = drilldownIssues ? drilldownIssues.length : activeIssues().length;
+  document.getElementById('issue-count-label').textContent='Showing '+issues.length+' of '+total+' issues (filtered view)';
+}
+
+function renderFilters(){
+  const defs=[{id:'open',label:'Open only'},{id:'high',label:'High priority'},{id:'stale',label:'Open > 14 days'},{id:'long',label:'Resolved > 72h'}];
+  document.getElementById('issue-filters').innerHTML=defs.map(d=>`<button class="filter-btn ${activeFilters[d.id]?'active':''}" data-f="${d.id}">${d.label}</button>`).join('');
+  document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    const f=btn.dataset.f; activeFilters[f]=!activeFilters[f]; renderFilters(); applyFilters();
+  }));
+}
+
+function makeChart(id,type,labels,data,opts={}){
+  if(charts[id]) charts[id].destroy();
+  const ds = opts.datasets || [{data, backgroundColor:opts.bg||CHART_COLORS, borderColor:opts.border, borderRadius:6, fill:opts.fill, tension:opts.tension}];
+  charts[id]=new Chart(document.getElementById(id),{type,data:{labels,datasets:ds},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:opts.legend!==false,labels:{font:{weight:'600'}}}},...opts.options||{}}});
+}
+
+function renderQueryExplorer(queries){
+  const select = document.getElementById('query-select');
+  const detailHost = document.getElementById('query-detail');
+  if(!queries.length){
+    select.innerHTML = '';
+    detailHost.innerHTML = '<p class="qs-empty">No queries configured.</p>';
+    return;
+  }
+  if(!STATE.selectedQueryId || !queries.some(q=>q.id===STATE.selectedQueryId)){
+    STATE.selectedQueryId = queries[0].id;
+  }
+  select.innerHTML = queries.map(q=>{
+    const issues = issuesForQuery(q);
+    const enabled = STATE.queries[q.id]?.enabled;
+    return `<option value="${esc(q.id)}" ${q.id===STATE.selectedQueryId?'selected':''}>${esc(q.name)} (${issues.length.toLocaleString()}${enabled?'':' · disabled'})</option>`;
+  }).join('');
+
+  const q = queries.find(x=>x.id===STATE.selectedQueryId) || queries[0];
+  const cfg = STATE.queries[q.id];
+  const issues = issuesForQuery(q);
+  const openC = issues.filter(isOpen).length;
+  const high = issues.filter(isHighPri).length;
+
+  detailHost.innerHTML = `<div class="query-detail-card selected-query ${cfg.enabled?'':'disabled'}" data-qid="${esc(q.id)}" aria-selected="true">
+    <div class="query-detail-head">
+      <h4>${esc(q.name)}</h4>
+      <label class="query-enable-row"><input type="checkbox" class="q-enabled" data-qid="${esc(q.id)}" ${cfg.enabled?'checked':''}> Include in dashboard</label>
+    </div>
+    <div class="date-row">
+      <div class="field"><label>From</label><input type="date" class="q-from" data-qid="${esc(q.id)}" value="${cfg.from||''}"></div>
+      <div class="field"><label>To</label><input type="date" class="q-to" data-qid="${esc(q.id)}" value="${cfg.to||''}"></div>
+    </div>
+    <div class="query-stats">
+      <div class="q-stat"><div class="n">${issues.length.toLocaleString()}</div><div class="l">Volume</div></div>
+      <div class="q-stat"><div class="n">${openC}</div><div class="l">Open</div></div>
+      <div class="q-stat"><div class="n">${high}</div><div class="l">High Pri</div></div>
+    </div>
+    <div class="jql-preview" title="${esc(q.jql)}">${esc(q.jql)}</div>
+    <div class="query-actions">
+      <button class="btn btn-primary btn-sm q-drill" data-qid="${esc(q.id)}">View tickets</button>
+      <button class="btn btn-ghost btn-sm q-reset" data-qid="${esc(q.id)}" style="color:var(--ink);border-color:var(--border)">Reset dates</button>
+    </div>
+  </div>`;
+
+  if(!select.dataset.bound){
+    select.dataset.bound = '1';
+    select.addEventListener('change',()=>{
+      STATE.selectedQueryId = select.value;
+      renderQueryExplorer(queries);
+    });
+  }
+
+  detailHost.querySelector('.q-enabled')?.addEventListener('change',e=>{
+    const id=e.target.dataset.qid;
+    STATE.queries[id].enabled=e.target.checked;
+    drilldownIssues=null;
+    clearSelectedDrilldown();
+    renderAll();
+  });
+  detailHost.querySelectorAll('.q-from,.q-to').forEach(inp=>inp.addEventListener('change',()=>{
+    const id=inp.dataset.qid;
+    if(inp.classList.contains('q-from')) STATE.queries[id].from=inp.value||null;
+    else STATE.queries[id].to=inp.value||null;
+    drilldownIssues=null;
+    clearSelectedDrilldown();
+    renderAll();
+  }));
+  detailHost.querySelector('.q-drill')?.addEventListener('click',()=>{
+    showIssues(issuesForQuery(q).map(i=>i.key), q.name, {type:'query', key:q.id});
+  });
+  detailHost.querySelector('.q-reset')?.addEventListener('click',()=>{
+    STATE.queries[q.id].from=q.date_from||DATA.date_defaults?.from;
+    STATE.queries[q.id].to=q.date_to||DATA.date_defaults?.to;
+    drilldownIssues=null;
+    clearSelectedDrilldown();
+    renderAll();
+  });
+}
+
+function renderAll(){
+  assessedIssuesExpanded = false;
+  clearSelectedDrilldown();
+  const issues = activeIssues();
+  const queries = DATA.queries||[];
+  const portfolio = computePortfolio(issues);
+  const clients = computeClientInsights(queries);
+  const themes = computeTrendingIssues(issues);
+  const products = computeProducts(issues);
+  const statuses = computeStatuses(issues);
+  const priorities = computePriorities(issues);
+  const insights = leadershipInsights(issues, clients, portfolio);
+
+  const enabledCount = queries.filter(q=>STATE.queries[q.id]?.enabled).length;
+  document.getElementById('filter-status').textContent =
+    issues.length.toLocaleString()+' issues · '+enabledCount+'/'+queries.length+' queries active';
+  document.getElementById('meta-line').textContent =
+    'Generated '+DATA.generated_at+' · '+issues.length.toLocaleString()+' filtered issues · '+enabledCount+' active queries';
+
+  document.getElementById('exec-summary').innerHTML=(DATA.executive_summary||[]).map(s=>'<li>'+esc(s)+'</li>').join('');
+
+  renderQuerySummaries(queries, issues, portfolio);
+
+  document.getElementById('insight-grid').innerHTML = insights.map(ins=>`
+    <div class="insight-card ${ins.tone}" data-keys='${JSON.stringify(ins.keys)}' data-title="${esc(ins.q)}" data-select-key="${esc(ins.q)}" role="button" tabindex="0">
+      <div class="q">${esc(ins.q)}</div><div class="a">${esc(ins.a)}</div><div class="detail">${esc(ins.detail)}</div>
+    </div>`).join('');
+  document.querySelectorAll('.insight-card').forEach(c=>{
+    const open = ()=>showIssues(JSON.parse(c.dataset.keys), c.dataset.title, {type:'insight', key:c.dataset.selectKey});
+    c.addEventListener('click', open);
+    c.addEventListener('keydown', e=>{ if(e.key==='Enter' || e.key===' ') { e.preventDefault(); open(); } });
+  });
+
+  renderQueryExplorer(queries);
+
+  document.getElementById('kpi-grid').innerHTML=portfolio.kpis.map(k=>{
+    const val=k.is_text?k.value:k.value.toLocaleString();
+    return `<div class="kpi ${k.tone}" data-k="${k.id}"><div class="val">${esc(String(val))}</div><div class="lbl">${esc(k.label)}</div><div class="sub">${esc(k.sub)}</div></div>`;
+  }).join('');
+  document.querySelectorAll('.kpi').forEach(el=>el.addEventListener('click',()=>{
+    const id=el.dataset.k;
+    if(id==='open'){
+      setSelectedDrilldown('kpi', id);
+      drilldownIssues=null;
+      activeFilters={open:true};renderFilters();applyFilters();document.getElementById('issues').scrollIntoView({behavior:'smooth'});
+    } else if(id==='high_priority'){
+      setSelectedDrilldown('kpi', id);
+      drilldownIssues=null;
+      activeFilters={high:true};renderFilters();applyFilters();document.getElementById('issues').scrollIntoView({behavior:'smooth'});
+    } else if(id==='stale_open') showIssues(portfolio.stale_open_keys||[],'Open > 14 days', {type:'kpi', key:id});
+    else if(id==='over_72h') showIssues(portfolio.long_running_keys||[],'Resolved > 72 hours', {type:'kpi', key:id});
+    else { clearSelectedDrilldown(); document.getElementById('kpis').scrollIntoView({behavior:'smooth'}); }
+  }));
+
+  document.getElementById('query-metrics').innerHTML=clients.filter(c=>c.count>0).map(c=>{
+    return `<div class="m-card" data-keys='${JSON.stringify(c.issue_keys)}' data-title="${esc(c.name)}" data-select-key="${esc(c.name)}"><div class="value">${c.count.toLocaleString()}</div><div class="label">${esc(c.name)}</div><div class="delta">${c.open_rate_pct}% open</div></div>`;
+  }).join('');
+  document.querySelectorAll('.m-card').forEach(c=>c.addEventListener('click',()=>showIssues(JSON.parse(c.dataset.keys),c.dataset.title,{type:'m-card',key:c.dataset.selectKey})));
+
+  const topClientAccounts = clients.filter(c=>c.is_client_account && c.count>0).slice(0,20);
+  const clientAccounts = topClientAccounts
+    .slice()
+    .sort((a,b)=>a.open_rate_pct-b.open_rate_pct)
+    .slice(0,20);
+  makeChart('clientChart','bar',topClientAccounts.map(c=>clientOpenRateLabel(c)),topClientAccounts.map(c=>c.count),
+    {bg:topClientAccounts.map((_,i)=>CHART_COLORS[i%CHART_COLORS.length]), options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>{ const c=topClientAccounts[items[0].dataIndex]; return (c.client_name||c.name||'')+' ('+clientOpenRateLabel(c)+')'; },label:ctx=>ctx.parsed.x.toLocaleString()+' issues'}}},scales:{x:{beginAtZero:true,grid:{color:'#e0e7ff'}},y:{grid:{display:false}}}}});
+  if(clientAccounts.length){
+    makeChart('openRateChart','bar',clientAccounts.map(c=>clientOpenRateLabel(c)),clientAccounts.map(c=>c.open_rate_pct),
+      {bg:clientAccounts.map(c=>c.risk==='high'?'#f43f5e':c.risk==='medium'?'#f59e0b':'#10b981'), options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{title:items=>{ const c=clientAccounts[items[0].dataIndex]; return (c.client_name||c.name||'')+' ('+clientOpenRateLabel(c)+')'; },label:ctx=>ctx.parsed.x+'% open ('+(clientAccounts[ctx.dataIndex]?.open_count||0)+' of '+clientAccounts[ctx.dataIndex].count+' issues)'}}},scales:{x:{beginAtZero:true,max:100,ticks:{callback:v=>v+'%'},grid:{color:'#e0e7ff'}},y:{grid:{display:false}}}}});
+  } else if(charts.openRateChart){
+    charts.openRateChart.destroy();
+    delete charts.openRateChart;
+  }
+
+  document.getElementById('client-rows').innerHTML=topClientAccounts.map(c=>`
+    <tr data-keys='${JSON.stringify(c.issue_keys)}' data-title="${esc(c.name)}" data-select-key="${esc(c.name)}">
+      <td>${clientTableCell(c)}</td><td>${c.count.toLocaleString()}</td><td>${c.open_count}</td>
+      <td>${c.open_rate_pct}%</td><td>${c.high_priority}</td><td>${esc(c.median_resolution_label)}</td>
+      <td>${esc(c.top_theme||'—')}</td><td class="risk-${c.risk}">${c.risk.toUpperCase()}</td>
+    </tr>`).join('');
+  document.querySelectorAll('#client-rows tr').forEach(tr=>tr.addEventListener('click',()=>showIssues(JSON.parse(tr.dataset.keys),tr.dataset.title,{type:'client-row',key:tr.dataset.selectKey})));
+
+  renderBedRatios(clients);
+
+  const trend=portfolio.monthly_trend||[];
+  makeChart('trendChart','line',trend.map(t=>t.month),trend.map(t=>t.count),
+    {datasets:[{data:trend.map(t=>t.count),borderColor:'#7c3aed',backgroundColor:'rgba(124,58,237,.15)',fill:true,tension:.35,borderWidth:3,pointBackgroundColor:'#06b6d4',pointRadius:5}],options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#e0e7ff'}},x:{grid:{display:false}}}}});
+  makeChart('statusChart','doughnut',statuses.map(s=>s.name),statuses.map(s=>s.count),{bg:CHART_COLORS,legend:true});
+  makeChart('priorityChart','doughnut',priorities.map(p=>p.name),priorities.map(p=>p.count),{bg:CHART_COLORS.slice().reverse(),legend:true});
+  const dow=portfolio.day_of_week||[];
+  makeChart('dowChart','bar',dow.map(d=>d.day.substring(0,3)),dow.map(d=>d.count),{bg:'#4f46e5',options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#e0e7ff'}},x:{grid:{display:false}}}}});
+
+  const maxAssignee=Math.max(...(portfolio.assignees||[]).map(a=>a.count),1);
+  document.getElementById('assignee-bars').innerHTML=(portfolio.assignees||[]).map((a,i)=>`
+    <div class="bar-row" data-keys='${JSON.stringify(a.issue_keys)}' data-title="${esc(a.name)}" data-select-key="${esc(a.name)}">
+      <div class="bar-label">${esc(a.name)}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(100*a.count/maxAssignee)}%;background:linear-gradient(90deg,${CHART_COLORS[i%CHART_COLORS.length]},${CHART_COLORS[(i+3)%CHART_COLORS.length]})"></div></div>
+      <div class="bar-count">${a.count}</div></div>`).join('');
+  document.querySelectorAll('#assignee-bars .bar-row').forEach(r=>r.addEventListener('click',()=>showIssues(JSON.parse(r.dataset.keys),r.dataset.title,{type:'bar-row',key:r.dataset.selectKey})));
+
+  renderAssessedIssues(themes);
+
+  if(products.length){
+    makeChart('productChart','bar',products.map(p=>p.name),products.map(p=>p.count),
+      {bg:products.map((_,i)=>CHART_COLORS[i%CHART_COLORS.length]),options:{indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.parsed.x.toLocaleString()+' issues ('+products[ctx.dataIndex].pct+'%)'}}},scales:{x:{beginAtZero:true,grid:{color:'#e0e7ff'}},y:{grid:{display:false}}}}});
+  } else if(charts.productChart){
+    charts.productChart.destroy();
+    delete charts.productChart;
+  }
+
+  document.getElementById('rec-list').innerHTML=(DATA.recommendations||[]).map(r=>`<div class="rec-card ${r.priority}"><h4>${esc(r.title)}</h4><p>${esc(r.detail)}</p></div>`).join('');
+
+  if(!drilldownIssues){ renderFilters(); applyFilters(); }
+}
+
+document.getElementById('apply-dates').addEventListener('click',()=>{
+  STATE.globalFrom=document.getElementById('global-from').value||null;
+  STATE.globalTo=document.getElementById('global-to').value||null;
+  drilldownIssues=null;
+  clearSelectedDrilldown();
+  renderAll();
+});
+document.getElementById('reset-dates').addEventListener('click',()=>{
+  STATE.globalFrom=DATA.date_defaults?.from||null;
+  STATE.globalTo=DATA.date_defaults?.to||null;
+  document.getElementById('global-from').value=STATE.globalFrom||'';
+  document.getElementById('global-to').value=STATE.globalTo||'';
+  (DATA.queries||[]).forEach(q=>{
+    STATE.queries[q.id]={enabled:true,from:q.date_from||STATE.globalFrom,to:q.date_to||STATE.globalTo};
+  });
+  drilldownIssues=null;
+  clearSelectedDrilldown();
+  renderAll();
+});
+document.getElementById('issue-search').addEventListener('input',applyFilters);
+document.getElementById('modal-close').addEventListener('click',()=>document.getElementById('modal').classList.remove('open'));
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')document.getElementById('modal').classList.remove('open')});
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active')}));
+
+initState();
+renderAll();
+</script>
+</body>
+</html>

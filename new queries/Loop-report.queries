@@ -1,0 +1,89 @@
+# Copy this file to start a new report, then run:
+#   ./run leadership my-report.queries
+#
+# 
+
+title: Legacy Loop Issues 
+period: 06.26.25 - 06.26.26
+
+--- Total Created Issues ---
+project = MSO AND issuetype in ("Client Submission", Issue) AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- Account Access Issues ---
+project = MSO AND issuetype in ("Client Submission", Issue) AND "Issue Category" = Issue AND "Product Name" = Loop AND "Support Resolution Category" = "Account Access" AND created >= 2025-06-26 AND created <= 2026-06-26
+
+
+--- Activation ---
+project = MSO AND issuetype in ("Client Submission", Issue) AND text ~ "Activated" AND "Issue Category" = Issue AND "Product Name" = Loop AND "Support Resolution Category" = "Account Access" AND created >= 2025-06-26 AND created <= 2026-06-26
+
+
+--- Password Reset---
+project = MSO AND issuetype in ("Client Submission", Issue) AND text ~ "Password reset" AND "Issue Category" = Issue AND "Product Name" = Loop AND "Support Resolution Category" = "Account Access" AND created >= 2025-06-26 AND created <= 2026-06-26
+
+
+--- General Information ---
+project = MSO AND issuetype in ("Client Submission", Issue) AND "Product Name" = Loop AND "Support Resolution Category" = "General Information" AND created >= 2025-06-26 AND created <= 2026-06-26
+
+
+--- Ascension Health (ASVHQ) ---
+project = MSO AND Account = "ASVHQ [ASVHQ]: Ascension Health St. Vincent Indiana HQ (Indianapolis, IN) [ASVHQ]" AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- BayCare (BAY-E) ---
+project = MSO AND Account in ("BJC [BAY-E]: St. Joseph's Children's Hospital (Tampa, FL) [BJC]", "BJM [BAY-E]: St. Joseph's Hospital (Tampa, FL) [BJM]", "BJN [BAY-E]: St. Joseph's North (Lutz, FL) [BJN]", "BJS [BAY-E]: St. Joseph's Hospital-South (Riverview, FL) [BJS]", "BJW [BAY-E]: St. Joseph's Women's Hospital (Tampa, FL) [BJW]", "BRMC [BAY-E]: Bartow Regional Medical Center (Bartow, FL) [BRMC]", "BWC [BAY-E]: Baycare Hospital Wesley Chapel (Wesley Chapel, FL) [BWC]", "BWH [BAY-E]: Winter Haven Hospital (Winter Haven, FL) [BWH]", "BWW [BAY-E]: Winter Haven Women's (Winter Haven, FL) [BWW]", "MEC [BAY-E]: Mease Countryside Hospital (Safety Harbor, FL) [MEC]", "MED [BAY-E]: Mease Dunedin Hospital (Dunedin, FL) [MED]", "MPL [BAY-E]: Morton Plant Hospital (Clearwater, FL) [MPL]", "MPN [BAY-E]: Morton Plant North Bay Hospital (New Port Richey, FL) [MPN]", "SAN [BAY-E]: St. Anthony's Hospital (St. Petersburg, FL) [SAN]", "SFB [BAY-E]: South Florida Baptist Hospital (Plant City, FL) [SFB]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- BayState (BSH-E) ---
+project = MSO AND Account in ("BSH-E [BSH-E]:  (, ) [BSH-E]", "BSHCH [BSH-E]: Baystate Children's Hospital (Springfield, MA) [BSHCH]", "BSHFM [BSH-E]: Baystate Franklin Medical Center (Greenfield, MA) [BSHFM]", "BSHMC [BSH-E]: Baystate Medical Center (Springfield, MA) [BSHMC]", "BSHNO [BSH-E]: Baystate Noble Hospital (Westfield, MA) [BSHNO]", "BSHWM [BSH-E]: Baystate Wing Hospital (Palmer, MA) [BSHWM]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- Carilion Roanoke (CARO) ---
+project = MSO AND Account = "CARO [CARO]: Carilion Roanoke Memorial Hospital (Roanoke, VA) [CARO]" AND "Product Name" = Loop AND created >= 2025-06-24 AND created <= 2026-06-26
+
+
+--- Childrens of Colorado (CHCO) ---
+project = MSO AND Account in ("CHCCS [CHCO]: Children's Hospital Colorado- Colorado Springs (Colorado Springs, CO) [CHCCS]", "CHCO [CHCO]: Children's Hospital Colorado- Aurora (Aurora, CO) [CHCO]") AND "Product Name" = Loop AND created >= 2025-06-24 AND created <= 2026-06-26
+
+--- Premier Health (CHIPHQ) ---
+project = MSO AND Account = "CHIPHQ [N/A]: Premier Health HQ (Moraine, OH) [CHIPHQ]" AND "Product Name" = Loop AND created >= 2025-06-24 AND created <= 2026-06-26
+
+--- Kaiser (KPNC) ---
+project = MSO AND Account in ("KOAK [KPNC-E]: Kaiser Permanente - Oakland Medical Center (Oakland, CA) [KOAK]", "KPNCTEST [KPNCTEST]: Kaiser Permanente North Test Server (, ) [KPNCTEST]", "KPSR [KPNC-E]: Kaiser Permanente Sacramento Roseville Medical Center (Roseville, CA) [KPSR]", "KRED [KPNC-E]: Kaiser Permanente - Redwood City Medical Center (Redwood City, CA) [KRED]", "KSLE [KPNC-E]: Kaiser Permanente - San Leandro Medical Center (San Leandro, CA) [KSLE]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- Kaiser (KPSC) ---
+project = MSO AND Account in ("KBP [KPSC-E]: Kaiser Permanente - Baldwin Park Medical Center (Baldwin Park, CA) [KBP]", "KPC [KPSC-E]: Kaiser Permanente - Panorama City Medical Center (Panorama City, CA) [KPC]", "KPDM [KPSC-E]: Kaiser Permanente - Downey Medical Center (Downey, CA) [KPDM]", "KPSCTEST [KPSCTEST]: Kaiser Permanente South Test Server (, ) [KPSCTEST]", "KSD [KPSC-E]: Kaiser Permanente San Diego Central Hospital (San Diego, CA) [KSD]", "KSMA [KPSC-E]: Kaiser Permanente San Marcos Hospital (San Marcos, CA) [KSMA]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+
+--- LifeBridge (LBHHQ) ---
+project = MSO AND Account in ("CAR [LBH-E]: Carroll Hospital Center (Westminster, MD) [CAR]", "LBH-E [LBH-E]:  (, ) [LBH-E]", "LBHBL [LBHBL]: LifeBridge Health BridgingLife Hospice (Westminster, MD) [LBHBL]", "LBHHQ [LBH-E]: LifeBridge Health HQ (Baltimore, MD) [LBHHQ]", "LBHLH [LBH-E]: Levindale Hebrew Geriatric Center & Hospital (Baltimore, MD) [LBHLH]", "LBHNH [LBH-E]: Northwest Hospital Center (Randallstown, MD) [LBHNH]", "LBHNH-BL [LBHNH-BL]: Northwest Hospital Bridging Life  Hospice (, ) [LBHNH-BL]", "LBHSH [LBH-E]: Sinai Hospital of Baltimore (Baltimore, MD) [LBHSH]", "LBHSH-BL [LBHSH-BL]: Sinai Hospital Bridging LIfe Hospice (, ) [LBHSH-BL]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- MemorialCare Medical Centers (MCHQ) ---
+project = MSO AND Account in ("LBC [MEM-E]: Miller Children's & Women's Hospital Long Beach (Long Beach, CA) [LBC]", "LBM [MEM-E]: Long Beach Memorial (Long Beach, CA) [LBM]", "MCHQ [MCHQ]: MemorialCare Medical Centers HQ (Fountain Valley, CA) [MCHQ]", "MEM-E [MEM-E]:  (, ) [MEM-E]", "OCM [MEM-E]: Orange Coast Memorial Medical Center (Fountain Valley, CA) [OCM]", "SMMC [MEM-E]: Saddleback Memorial Medical Center (Laguna Hills, CA) [SMMC]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- Nemours Childrens (NCHS, DUP, NOR) ---
+project = MSO AND Account in ("DUP [DUP]: Nemours Children's Health - Delaware (Wilmington, DE) [DUP]", "NCHS [NCHS]: Nemours Childrens Health System (Jacksonville, FL) [NCHS]", "NOR [DUP]: Nemours Children's Hospital, Orlando (Orlando, FL) [NOR]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- Northeast Georgia (NGHS) ---
+project = MSO AND Account in ("NGHS [NGHS]: Northeast Georgia Health System HQ (Gainesville, GA) [NGHS]", "NGMBN [NGHS]: Northeast Georgia Medical Center Braselton (Braselton, GA) [NGMBN]", "NGMBW [NGHS]: Northeast Georgia Medical Center Barrow (Winder, GA) [NGMBW]", "NGMGA [NGHS]: Northeast Georgia Medical Center Gainesville (Gainesville, GA) [NGMGA]", "NGMGS [NGHS]: Northeast Georgia Regional Medical Center Gainsville South (Gainesville, GA) [NGMGS]", "NGMHA [NGHS]: Northeast Georgia Habersham Medical Center (Demorest, GA) [NGMHA]", "NGMLP [NGHS]: Northeast Georgia Medical Center Lumpkin (Dahlonega, GA) [NGMLP]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- Franciscan Missionaries of Our Lady Health System (OLA, OLO, OLAC) ---
+project = MSO AND Account in ("OLA [OLA]: Our Lady of Lake Regional Medical Center (Baton Rouge, LA) [OLA]", "OLAC [OLA]: Our Lady of the Lake Regional Medical Center Children (Baton Rouge, LA) [OLAC]", "OLO [OLA]: Our Lady of Lourdes Regional Medical Center (LAFAYETTE, LA) [OLO]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- Sharp Memorial (SHRP) ---
+project = MSO AND Account in ("SHRP [SHRP-E]: Sharp Healthcare HQ (San Diego, CA) [SHRP]", "SHRP-E [SHRP-E]:  (, ) [SHRP-E]", "SPC [SHRP-E]: Sharp Coronado Hospital & Healthcare Center (Coronado, CA) [SPC]", "SPG [SHRP-E]: Sharp Grossmont Hospital (La Mesa, CA) [SPG]", "SPM [SHRP-E]: Sharp Memorial Hospital (San Diego, CA) [SPM]", "SPMB [SHRP-E]: Sharp Mary Birch Hospital for Women & Newborns (San Diego, CA) [SPMB]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- UCI Health (UCI) ---
+project = MSO AND Account in ("AMIT [AMIT]: UCI - Los Alamitos Medical Center (Los Alamitos, CA) [AMIT]", "FVAL [FVAL]: UCI - Fountain Valley Regional Hospital & Medical Center (Fountain Valley, CA) [FVAL]", "UCI [UCI]: UCI Health (Irvine, CA) [UCI]", "UCIFV [UCI]: UCI - Fountain Valley Regional Hospital & Medical Center (Fountain Valley, CA) [UCIFV]", "UCIFVY [UCI]: UCI Health - Fountain Valley (Fountain Valley, CA) [UCIFVY]", "UCILA [UCI]: UCI Health - Los Alamitos (Los Alamitos, CA) [UCILA]", "UCILW [UCI]: UCI Health - Lakewood (Lakewood, CA) [UCILW]", "UCIMC [UCI]: UCI Medical Center (FKA UC Irvine Medical Center) (Orange, CA) [UCIMC]", "UCIMP [UCI]: UCI Health - Orange (Orange, CA) [UCIMP]", "UCIPL [UCI]: UCI Health - Placentia Linda (Placentia, CA) [UCIPL]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- University Hospital San Antonio (UHSA) ---
+project = MSO AND Account = "UHSA [UHSA]: University Hospital San Antonio (San Antonio, TX) [UHSA]" AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- University of California (UCSF) ---
+project = MSO AND Account = "UCSF [N/A]: University of California San Francisco Medical Center (San Francisco, CA) [UCSF]" AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- USC Verdugo Hills Hospital (USCV) ---
+project = MSO AND Account in ("USCK [USCK]: Keck Hospital of USC (Los Angeles, CA) [USCK]", "USCV [USCV]: USC Verdugo Hills Hospital (Glendale, CA) [USCV]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- University of Tennessee (UTMC) ---
+project = MSO AND Account in ("UTHH [UTHH]: University of Tennessee Medical Center The Heart Hospital (KNOXVILLE, TN) [UTHH]", "UTMC [UTMC]: University of Tennessee Medical Center (Knoxville, TN) [UTMC]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+
+--- Vanderbilt University Medical Center (VUM) ---
+project = MSO AND Account in ("MCJR [MCJR]: Monroe Carell Jr. Children's Hospital at Vanderbilt (Nashville, TN) [MCJR]", "VUM [VUM]: Vanderbilt University Medical Center (Nashville, TN) [VUM]") AND "Product Name" = Loop AND created >= 2025-06-26 AND created <= 2026-06-26
+

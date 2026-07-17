@@ -1,0 +1,53 @@
+JIRA REPORT TOOLKIT — START HERE
+================================
+
+Leadership reports: multiple JQL queries → interactive dashboard + Word doc.
+
+PATH (use quotes — folder names have spaces):
+
+  cd "/Users/rjacobs/Desktop/Cursor Projects/jira-report-toolkit"
+
+
+NEW REPORT — 3 STEPS
+--------------------
+1. Create a query file:
+
+   ./run leadership --init my-report
+
+   File lands in:  new queries/my-report.queries
+
+2. Edit that file — set title, period, and JQL blocks.
+   See:  new queries/HOW-TO-RUN-A-NEW-REPORT.txt
+
+3. Run:
+
+   ./run leadership my-report
+
+   Open results:
+
+   open outputs/leadership-*/leadership-dashboard.html
+   open outputs/leadership-*/leadership-report.docx
+
+
+ONE-TIME SETUP
+--------------
+  cp .env.example .env
+  # Add JIRA_TOKEN=your-pat-here
+
+Details: SETUP-INSTRUCTIONS.md
+
+
+GUIDES
+------
+  new queries/HOW-TO-RUN-A-NEW-REPORT.txt   ← start a new report
+  RUN-GUIDE.md                              ← every reporting period
+  QUICK-RUN.txt                             ← one-page cheat sheet
+  SETUP-INSTRUCTIONS.md                     ← Jira PAT only
+
+
+COMMON ERRORS
+-------------
+  "no such file or directory"  → wrong cd path; use quoted path above
+  "Missing JIRA_TOKEN"         → create .env with your PAT
+  JQL with apostrophes fails   → put JQL in .queries file, not Terminal
+  Section header error         → use --- Name --- (three dashes each side)

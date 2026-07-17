@@ -1,0 +1,100 @@
+HOW TO RUN A NEW LEADERSHIP REPORT
+===================================
+
+This folder holds your query files. Each report is one `.queries` file
+with a title, period, and one or more JQL blocks.
+
+
+ONE-TIME SETUP (if you have not already)
+----------------------------------------
+1. Open Terminal
+2. Go to the toolkit (quotes required — path has spaces):
+
+   cd "/Users/rjacobs/Desktop/Cursor Projects/jira-report-toolkit"
+
+3. Copy the env template and add your Jira PAT:
+
+   cp .env.example .env
+   # Edit .env → JIRA_TOKEN=your-pat-here
+
+
+CREATE A NEW REPORT FILE
+------------------------
+Option A — from template:
+
+   ./run leadership --init april-clients
+
+   This creates:  new queries/april-clients.queries
+
+Option B — copy the template manually:
+
+   cp "new queries/_template.queries" "new queries/my-report.queries"
+
+
+EDIT YOUR QUERIES FILE
+----------------------
+Open the `.queries` file in any text editor.
+
+Header (required):
+  title: Top 20 Clients - Tickets YTD
+  period: 06.15.25 - 06.15.26
+
+Each query block (three dashes each side):
+  --- BayCare Health System (BAY-E) ---
+  project = MSO AND Account in (...) AND created >= "2025-06-15" AND created <= "2026-06-15"
+
+Tips:
+  • Update date ranges in every JQL block when starting a new period
+  • Section headers must be:  --- Name ---  (three dashes on BOTH sides)
+  • Paste long JQL here — do not type it in Terminal (apostrophes break shells)
+  • Filenames with colons (May:June) — quote when running:
+      ./run leadership "SupportBrief-May:June.queries"
+    Or use a hyphen instead: SupportBrief-May-June.queries
+
+
+RUN THE REPORT
+--------------
+From the toolkit folder:
+
+   ./run leadership my-report
+
+Or use the full filename:
+
+   ./run leadership my-report.queries
+
+Or run the interactive wizard (no file needed):
+
+   ./run leadership
+
+
+OPEN RESULTS
+------------
+Reports are saved under outputs/leadership-<period-slug>/
+
+   open outputs/leadership-*/leadership-dashboard.html
+   open outputs/leadership-*/leadership-report.docx
+
+Share with leadership:
+  • leadership-dashboard.html  → interactive dashboard (date filters, drill-down)
+  • leadership-report.docx     → Word summary
+
+
+REBUILD DASHBOARD ONLY (no Jira fetch)
+---------------------------------------
+After template updates, regenerate HTML from cached data:
+
+   ./run leadership --rebuild-html leadership-06-15-25-06-15-26
+
+Loop legacy report (applies Account Types, Priorities, Issue Patterns customizations):
+
+   ./run leadership --rebuild-html Legacy-Loop-06-26-25-06-26-26
+   open "outputs/Legacy-Loop-06-26-25-06-26-26/Legacy Loop Issues25-26.html"
+
+
+FILES IN THIS FOLDER
+--------------------
+  _template.queries     Blank template — copy to start a new report
+  my-report.queries     Example / your last working report (if present)
+  HOW-TO-RUN-A-NEW-REPORT.txt   This file
+
+More help:  START-HERE.txt  |  RUN-GUIDE.md  |  QUICK-RUN.txt

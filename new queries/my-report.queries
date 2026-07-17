@@ -1,0 +1,19 @@
+# Copy this file to start a new report, then run:
+#   ./run leadership my-report.queries
+#
+# Full instructions:  new queries/HOW-TO-RUN-A-NEW-REPORT.txt
+
+title: Leadership Support Report
+period: 04.24.26 - 05.07.26
+
+--- Created Issues ---
+project = MSO AND issuetype = Issue AND created >= "2026-04-24" AND created <= "2026-05-07"
+
+--- Resolved Issues ---
+project = MSO AND issuetype = Issue AND status = Closed AND resolved >= "2026-04-24" AND resolved <= "2026-05-07"
+
+--- Open Backlog ---
+project = MSO AND issuetype = Issue AND status != Closed
+
+--- High Severity ---
+project = MSO AND priority in (Blocker, Critical, Highest, High) AND created >= "2026-04-24"
