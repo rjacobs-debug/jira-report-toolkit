@@ -59,6 +59,8 @@ class QueryInput:
     jql: str = ""
     source_type: str = "jira"
     path: str = ""
+    analyze_as: str = ""
+    role: str = "metric"
 
 
 @dataclass
@@ -134,11 +136,37 @@ def save_leadership_file(path: Path, inp: LeadershipInput) -> None:
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
+def _csv_source_defaults(query: QueryInput) -> tuple[str, str]:
+    """Return (analyze_as, role) for a CSV query based on headers or explicit fields."""
+    if query.analyze_as or query.role not in {"", "metric"}:
+        analyze_as = query.analyze_as
+        role = query.role or "metric"
+        if query.source_type == "csv" and not analyze_as and role == "metric":
+            # Legacy JSON CSV sources defaulted to jira analysis.
+            analyze_as = "jira"
+        return analyze_as, role
+
+    if query.source_type != "csv" or not query.path:
+        return "", query.role or "metric"
+
+    from jira_report.data_csv import classify_csv_kind
+
+    kind = classify_csv_kind(Path(query.path))
+    if kind == "jira":
+        return "jira", "metric"
+    if kind == "facility":
+        return "", "facility_counts"
+    return "", "data"
+
+
 def build_brief_profile(inp: LeadershipInput) -> BriefProfile:
     sources: list[BriefSourceSpec] = []
     for index, query in enumerate(inp.queries):
         source_id = slugify(query.name) or f"query-{index + 1}"
         metric_key = source_id.replace("-", "_")
+        analyze_as, role = _csv_source_defaults(query)
+        if query.source_type != "csv":
+            analyze_as, role = "", query.role or "metric"
         sources.append(BriefSourceSpec(
             id=source_id,
             type=query.source_type,
@@ -150,8 +178,8 @@ def build_brief_profile(inp: LeadershipInput) -> BriefProfile:
             include_comments=True,
             include_index=False,
             include_appendix=False,
-            analyze_as="jira" if query.source_type == "csv" else "",
-            role="metric",
+            analyze_as=analyze_as,
+            role=role,
             metric_key=metric_key,
             metric_label=query.name,
         ))
