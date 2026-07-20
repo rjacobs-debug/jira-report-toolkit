@@ -19,6 +19,12 @@ from jira_report.config import (
     resolve_output_dir,
     save_query,
 )
+from jira_report.data_csv import (
+    classify_csv_kind,
+    facility_csv_display_name,
+    find_latest_data_csv,
+    resolve_data_csv_path,
+)
 from jira_report.leadership_input import (
     LEADERSHIP_DIR,
     LeadershipInput,
@@ -205,6 +211,7 @@ def print_simple_usage() -> None:
         "  ./run briefs                     # list support brief profiles\n"
         "  ./run leadership                 # interactive wizard\n"
         "  ./run leadership my-report       # from new queries/my-report.queries\n"
+        "  ./run leadership my-report --with-data  # also auto-attach newest data/query_*.csv\n"
         "  ./run leadership --init my-report  # create a new .queries file\n"
     )
 
@@ -250,6 +257,64 @@ def cmd_brief(args: argparse.Namespace) -> int:
     return 0
 
 
+def _append_data_csv_sources(inp: LeadershipInput, args: argparse.Namespace) -> int:
+    """Attach --csv / --with-data sources to the leadership input. Returns exit code."""
+    csv_paths: list[Path] = []
+    explicit = list(getattr(args, "csv", None) or [])
+    for raw in explicit:
+        try:
+            csv_paths.append(resolve_data_csv_path(raw))
+        except FileNotFoundError as exc:
+            print(str(exc), file=sys.stderr)
+            return 1
+
+    if getattr(args, "with_data", False):
+        if explicit:
+            print("Note: --csv overrides --with-data auto-pick; using explicit path(s).")
+        else:
+            latest = find_latest_data_csv()
+            if latest is None:
+                print(
+                    "Error: --with-data set but no data/query_*.csv or data/queue_*.csv found.\n"
+                    "Place a CSV in data/ or pass --csv path/to/file.csv",
+                    file=sys.stderr,
+                )
+                return 1
+            csv_paths.append(latest)
+
+    seen: set[str] = set()
+    for path in csv_paths:
+        key = str(path.resolve())
+        if key in seen:
+            continue
+        seen.add(key)
+        kind = classify_csv_kind(path)
+        if kind == "jira":
+            analyze_as, role = "jira", "metric"
+            name = path.stem
+        elif kind == "facility":
+            analyze_as, role = "", "facility_counts"
+            name = facility_csv_display_name(path)
+        else:
+            analyze_as, role = "", "data"
+            name = path.stem
+            print(
+                f"Warning: {path.name} is not a Jira ticket CSV or facility-count CSV; "
+                f"it will be copied into the output but not analyzed as tickets."
+            )
+        inp.queries.append(
+            QueryInput(
+                name=name,
+                source_type="csv",
+                path=str(path),
+                analyze_as=analyze_as,
+                role=role,
+            )
+        )
+        print(f"Attached data CSV ({kind}): {path}")
+    return 0
+
+
 def cmd_leadership(args: argparse.Namespace) -> int:
     if args.rebuild_html:
         from jira_report.generate_dashboard import rebuild_dashboard_from_output
@@ -273,6 +338,7 @@ def cmd_leadership(args: argparse.Namespace) -> int:
         print(f"  1. Open and edit: new queries/{out_path.name}")
         print(f"  2. See: new queries/HOW-TO-RUN-A-NEW-REPORT.txt")
         print(f"  3. Run: ./run leadership {out_path.stem}")
+        print(f"     Or with data CSV: ./run leadership {out_path.stem} --with-data")
         return 0
 
     query_path = args.queries_file or args.file
@@ -296,6 +362,9 @@ def cmd_leadership(args: argparse.Namespace) -> int:
         )
     else:
         inp = run_interactive_wizard()
+
+    if _append_data_csv_sources(inp, args) != 0:
+        return 1
 
     output_dir = Path(args.output) if args.output else None
     run_leadership_pipeline(
@@ -668,6 +737,18 @@ def build_advanced_parser() -> argparse.ArgumentParser:
         "--offline",
         action="store_true",
         help="Skip live Jira exports (use cached CSV sources only)",
+    )
+    p_leadership.add_argument(
+        "--with-data",
+        action="store_true",
+        help="Also attach the newest data/query_*.csv or data/queue_*.csv (facility counts)",
+    )
+    p_leadership.add_argument(
+        "--csv",
+        action="append",
+        default=[],
+        metavar="PATH",
+        help="Attach a CSV from data/ (or absolute path); may be repeated. Overrides --with-data auto-pick",
     )
     p_leadership.add_argument(
         "--rebuild-html",

@@ -3,7 +3,8 @@
 #
 # Usage:
 #   ./run leadership --init my-report    # create new queries/my-report.queries
-#   ./run leadership my-report           # run report
+#   ./run leadership my-report           # run report (Jira queries)
+#   ./run leadership my-report --with-data  # queries + newest data/query_*.csv
 #
 # Setup (once):
 #   cp .env.example .env    # add JIRA_TOKEN
@@ -42,12 +43,16 @@ if [[ "${1:-}" == "brief" || "${1:-}" == "build" || "${1:-}" == "leadership" ]];
     needs_token=false
   fi
 fi
-for arg in "$@"; do
-  if [[ "$arg" == "--csv" ]]; then
-    needs_token=false
-    break
-  fi
-done
+# Only skip the token for the legacy `run` subcommand when --csv replaces Jira export.
+# Leadership --csv / --with-data still runs JQL and needs JIRA_TOKEN.
+if [[ "${1:-}" == "run" ]]; then
+  for arg in "$@"; do
+    if [[ "$arg" == "--csv" ]]; then
+      needs_token=false
+      break
+    fi
+  done
+fi
 
 if $needs_token && [[ -z "${JIRA_TOKEN:-}" ]]; then
   echo "Missing JIRA_TOKEN."
@@ -57,6 +62,7 @@ if $needs_token && [[ -z "${JIRA_TOKEN:-}" ]]; then
   echo ""
   echo "Then run:"
   echo "  ./run leadership my-report"
+  echo "  ./run leadership my-report --with-data"
   exit 1
 fi
 

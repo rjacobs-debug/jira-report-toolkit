@@ -1,7 +1,7 @@
 JIRA REPORT TOOLKIT — QUICK RUN
 ===============================
 
-cd "/Users/rjacobs/Desktop/Cursor Projects/jira-report-toolkit"
+cd "/Users/rjacobs/Desktop/Cursor Projects/tools/jira-report-toolkit"
 
 
 NEW REPORT
@@ -9,12 +9,14 @@ NEW REPORT
   ./run leadership --init my-report
   # edit:  new queries/my-report.queries
   ./run leadership my-report
+  ./run leadership my-report --with-data   # also use newest data/query_*.csv
 
 
 EVERY PERIOD (existing file)
 ----------------------------
   # edit dates in:  new queries/my-report.queries
-  ./run leadership my-report
+  # drop latest facility CSV in:  data/
+  ./run leadership my-report --with-data
 
 
 OPEN RESULTS

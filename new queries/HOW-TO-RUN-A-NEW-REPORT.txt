@@ -10,7 +10,7 @@ ONE-TIME SETUP (if you have not already)
 1. Open Terminal
 2. Go to the toolkit (quotes required — path has spaces):
 
-   cd "/Users/rjacobs/Desktop/Cursor Projects/jira-report-toolkit"
+   cd "/Users/rjacobs/Desktop/Cursor Projects/tools/jira-report-toolkit"
 
 3. Copy the env template and add your Jira PAT:
 
@@ -58,6 +58,14 @@ From the toolkit folder:
 
    ./run leadership my-report
 
+Also attach the newest facility CSV from data/ (query_*.csv or queue_*.csv):
+
+   ./run leadership my-report --with-data
+
+Or point at a specific CSV:
+
+   ./run leadership my-report --csv data/query_1-2026-07-20_100058.csv
+
 Or use the full filename:
 
    ./run leadership my-report.queries
@@ -66,6 +74,15 @@ Or run the interactive wizard (no file needed):
 
    ./run leadership
 
+
+INCLUDE A DATA CSV
+------------------
+1. Drop your export in the toolkit data/ folder, e.g.:
+     data/query_1-2026-07-20_100058.csv
+2. Run with --with-data (picks the newest query_*/queue_*.csv automatically).
+3. Facility-count CSVs (health_system, servedby, facility_name, accountcode, count)
+   are used for bed / facility metrics — not treated as tickets.
+4. Jira-style CSVs (key, summary, ...) are loaded as additional ticket sources.
 
 OPEN RESULTS
 ------------

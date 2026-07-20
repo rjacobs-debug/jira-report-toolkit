@@ -166,17 +166,21 @@ def save_queries_file(path: Path, inp: LeadershipInput) -> None:
 
 
 def is_queries_file(path: Path) -> bool:
-    return path.suffix.lower() in {".queries", ".query"}
+    # Filenames may have accidental trailing spaces (macOS / Finder quirks).
+    name = path.name.strip().lower()
+    return name.endswith(".queries") or name.endswith(".query")
 
 
 def load_leadership_input(path: Path) -> LeadershipInput:
-    if path.suffix.lower() == ".json":
+    name = path.name.strip()
+    suffix = Path(name).suffix.lower()
+    if suffix == ".json":
         from jira_report.leadership_input import load_leadership_file
         return load_leadership_file(path)
     if is_queries_file(path):
         return load_queries_file(path)
     raise ValueError(
-        f"Unsupported file type: {path.suffix}\n"
+        f"Unsupported file type: {path.suffix!r}\n"
         "Use .queries (recommended) or .json"
     )
 

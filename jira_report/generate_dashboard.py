@@ -194,7 +194,19 @@ def build_dashboard_data(
 
     period_from, period_to = parse_period_dates(profile.period_label)
 
+    facility_source: LoadedSource | None = None
     for loaded in sources:
+        role = getattr(loaded.spec, "role", "") or ""
+        cols = {c.lower() for c in (loaded.csv_columns or [])}
+        if role == "facility_counts" or (
+            loaded.spec.type == "csv"
+            and not loaded.issues
+            and "accountcode" in cols
+            and "count" in cols
+        ):
+            facility_source = loaded
+            continue
+
         issues_payload = [_issue_payload(issue) for issue in loaded.issues]
         q_from, q_to = extract_jql_date_range(loaded.spec.jql)
         for item in issues_payload:
@@ -225,10 +237,15 @@ def build_dashboard_data(
 
     bed_counts: dict[str, Any] = {}
     bedlist_path = DEFAULT_BEDLIST_PATH
+    if facility_source and facility_source.data_path and facility_source.data_path.exists():
+        bedlist_path = facility_source.data_path
     if bedlist_path.exists():
         bed_index = load_bed_index(bedlist_path)
         bed_counts = attach_bed_counts(query_sections, bed_index)
-        bed_counts["source_file"] = str(bedlist_path.relative_to(bedlist_path.parent.parent))
+        try:
+            bed_counts["source_file"] = str(bedlist_path.relative_to(bedlist_path.parent.parent))
+        except ValueError:
+            bed_counts["source_file"] = str(bedlist_path)
         enrich_client_insights_with_beds(client_insights, bed_counts)
 
     themes = _build_assessed_themes(all_issues_map)
